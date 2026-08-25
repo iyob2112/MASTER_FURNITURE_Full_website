@@ -1,0 +1,371 @@
+{
+  "settings": {
+    "sloganEn": "WE PRIORITIZE YOUR COMFORT !",
+    "sloganAm": "ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !",
+    "phone": "0911069599",
+    "email": "info@masterfurniture.com",
+    "telegram": "@Masterdesign99",
+    "address": "Addis Ababa, Ethiopia",
+    "aboutStory": "We design and craft high quality furniture that brings elegance, comfort and style to your home and office. Custom made in Addis Ababa with free delivery."
+  },
+  "products": [
+    {
+      "id": "mf-1787675559010",
+      "name": "Modern Test Executive Desk",
+      "category": "Reception Desks",
+      "subtitle": "",
+      "price": 65000,
+      "rating": 4.9,
+      "reviewsCount": 12,
+      "image": "/images/mesterimage/photo_11_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "Master Built"
+      ],
+      "materials": [
+        "Kiln-Dried Hardwood"
+      ],
+      "description": "",
+      "dimensions": "Standard Dimensions",
+      "inStock": true,
+      "featured": false,
+      "badge": ""
+    },
+    {
+      "id": "mf-rec-01",
+      "name": "Aura Grand Marble Reception Counter",
+      "category": "Reception Desks",
+      "subtitle": "Calacatta Gold Marble Front with Warm Under-Glow LED",
+      "price": 85000,
+      "originalPrice": 98000,
+      "rating": 4.95,
+      "reviewsCount": 34,
+      "image": "/images/mesterimage/photo_11_2026-08-25_17-40-51.jpg",
+      "gallery": [
+        "/images/mesterimage/photo_11_2026-08-25_17-40-51.jpg",
+        "/images/mesterimage/photo_2_2026-08-25_17-40-51.jpg",
+        "/images/mesterimage/photo_3_2026-08-25_17-40-51.jpg"
+      ],
+      "tags": [
+        "Bespoke Front",
+        "LED Under-Glow",
+        "Marble Front",
+        "Corporate Reception"
+      ],
+      "materials": [
+        "Italian Calacatta Gold Marble",
+        "Appalachian Solid Walnut",
+        "Brushed Brass Inlays"
+      ],
+      "description": "Designed to command immediate prestige upon entering your corporate headquarters. Features a seamless 30mm thick honed Italian marble fascia, dual reception working wells, and hidden cable spine.",
+      "dimensions": "W 320cm x D 110cm x H 115cm",
+      "inStock": true,
+      "featured": true,
+      "badge": "Bestselling Reception"
+    },
+    {
+      "id": "mf-rec-02",
+      "name": "Vanguard Curved Veneer Reception Desk",
+      "category": "Reception Desks",
+      "subtitle": "Hand-Bent American Walnut Veneer with Brass Reveal",
+      "price": 64000,
+      "originalPrice": 72000,
+      "rating": 4.88,
+      "reviewsCount": 21,
+      "image": "/images/mesterimage/photo_11_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "Curved Silhouette",
+        "Cable Management",
+        "Reception Desk"
+      ],
+      "materials": [
+        "Kiln-Dried Walnut",
+        "Anodized Brass Accent",
+        "Corian Top"
+      ],
+      "description": "Soft organic curves handcrafted from 12-layer cold-pressed walnut veneer. Includes lockable privacy drawers.",
+      "dimensions": "W 280cm x D 95cm x H 110cm",
+      "inStock": true
+    },
+    {
+      "id": "mf-tab-01",
+      "name": "Apex Precision Work Desk",
+      "category": "Standard Office Tables",
+      "subtitle": "Minimalist Steel Frame with Solid Oak Surface",
+      "price": 18500,
+      "originalPrice": 22000,
+      "rating": 4.82,
+      "reviewsCount": 45,
+      "image": "/images/mesterimage/photo_5_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "Ergonomic",
+        "Integrated Power",
+        "Solid Wood Desk"
+      ],
+      "materials": [
+        "Appalachian White Oak",
+        "Matte Black Steel Frame"
+      ],
+      "description": "Engineering excellence meets minimalist aesthetics. Clean shadow-line edge profile with USB-C power modules.",
+      "dimensions": "W 180cm x D 80cm x H 75cm",
+      "inStock": true
+    },
+    {
+      "id": "mf-shv-01",
+      "name": "Matrix Modular Architectural Shelving",
+      "category": "Standard Office Shelves",
+      "subtitle": "Floor-to-Ceiling Steel & Walnut Display Unit",
+      "price": 32000,
+      "rating": 4.9,
+      "reviewsCount": 19,
+      "image": "/images/mesterimage/photo_6_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "Modular",
+        "Architectural Shelf",
+        "Filing Cabinet"
+      ],
+      "materials": [
+        "Powder-Coated Steel",
+        "Solid Walnut Shelves"
+      ],
+      "description": "Modular architectural shelving unit with soft-closing lower storage cabinets and open display bays.",
+      "dimensions": "W 240cm x D 42cm x H 220cm",
+      "inStock": true
+    },
+    {
+      "id": "mf-wks-01",
+      "name": "Synergy 4-Person Quad Workstation Cluster",
+      "category": "Standard Workstations",
+      "subtitle": "Acoustic Fabric Dividers & Integrated Wire Trays",
+      "price": 54000,
+      "originalPrice": 61000,
+      "rating": 4.93,
+      "reviewsCount": 28,
+      "image": "/images/mesterimage/photo_7_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "4-Person Pod",
+        "Acoustic Divider",
+        "Wire Spine"
+      ],
+      "materials": [
+        "Melamine Oak",
+        "Recycled PET Acoustic Panels",
+        "Aluminum Beam Frame"
+      ],
+      "description": "High-density collaborative workstation for 4 team members. Includes sound-dampening acoustic screens.",
+      "dimensions": "W 320cm x D 160cm x H 110cm",
+      "inStock": true,
+      "badge": "Popular Workstation"
+    },
+    {
+      "id": "mf-mng-01",
+      "name": "Executive Managerial L-Desk",
+      "category": "Standard Managerial Tables",
+      "subtitle": "Leather Inlay Top with Lockable Pedestal Storage",
+      "price": 38000,
+      "rating": 4.87,
+      "reviewsCount": 17,
+      "image": "/images/mesterimage/photo_8_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "L-Shape Desk",
+        "Leather Top",
+        "Managerial Suite"
+      ],
+      "materials": [
+        "Appalachian Walnut",
+        "Full-Grain Tuscan Leather Top"
+      ],
+      "description": "Designed for operational managers requiring ample surface space and privacy with soft-close filing drawers.",
+      "dimensions": "W 220cm x D 180cm x H 75cm",
+      "inStock": true
+    },
+    {
+      "id": "mf-exm-01",
+      "name": "Sovereign Executive Presidential Desk",
+      "category": "Executive Managerial Tables",
+      "subtitle": "Hand-Carved Walnut with Gold Leaf Accent & Hide Inlay",
+      "price": 125000,
+      "originalPrice": 140000,
+      "rating": 4.99,
+      "reviewsCount": 52,
+      "image": "/images/mesterimage/photo_9_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "Presidential Suite",
+        "Gold Leaf Inlay",
+        "Executive Luxury"
+      ],
+      "materials": [
+        "Solid American Walnut",
+        "Champagne Gold Leaf",
+        "Italian Top-Grain Leather"
+      ],
+      "description": "The pinnacle of C-suite executive prestige. Hand-carved with hidden biometric lock compartments.",
+      "dimensions": "W 280cm x D 120cm x H 77cm",
+      "inStock": true,
+      "featured": true,
+      "badge": "C-Suite Masterpiece"
+    },
+    {
+      "id": "mf-exs-01",
+      "name": "Imperium Executive Wall Credenza Suite",
+      "category": "Executive Shelves",
+      "subtitle": "Trophy Display Cabinet with Warm LED Accent & Bar Compartment",
+      "price": 78000,
+      "rating": 4.91,
+      "reviewsCount": 14,
+      "image": "/images/mesterimage/photo_10_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "Executive Wall",
+        "Integrated Bar",
+        "LED Glass Bay"
+      ],
+      "materials": [
+        "American Walnut Veneer",
+        "Bronzed Tempered Glass",
+        "Italian Leather Backing"
+      ],
+      "description": "A monumental executive wall cabinet combining glass display bays for awards and lockable bar section.",
+      "dimensions": "W 360cm x D 50cm x H 240cm",
+      "inStock": true
+    },
+    {
+      "id": "mf-mtg-01",
+      "name": "Atelier 8-Person Oval Meeting Table",
+      "category": "Meeting Tables",
+      "subtitle": "Solid Wood Oval Silhouette with Fluted Pedestal Bases",
+      "price": 49000,
+      "rating": 4.89,
+      "reviewsCount": 23,
+      "image": "/images/mesterimage/photo_11_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "8-Person Table",
+        "Fluted Pedestal",
+        "Meeting Table"
+      ],
+      "materials": [
+        "Appalachian White Oak",
+        "Satin Brass Base Ring"
+      ],
+      "description": "Fluted solid timber twin pedestal bases conceal all network wiring and power conduits.",
+      "dimensions": "W 260cm x D 130cm x H 75cm",
+      "inStock": true
+    },
+    {
+      "id": "mf-cnf-01",
+      "name": "Olympus 16-Person Boardroom Conference Table",
+      "category": "Executive Conference Tables",
+      "subtitle": "Marble-Inlaid Segmented Top with Motorized HDMI/Power Hubs",
+      "price": 185000,
+      "originalPrice": 210000,
+      "rating": 5,
+      "reviewsCount": 41,
+      "image": "/images/mesterimage/photo_12_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "16-Person Boardroom",
+        "Motorized Power Hubs",
+        "Marble Inlay"
+      ],
+      "materials": [
+        "Quarter-Sawn American Walnut",
+        "Calacatta Gold Marble Center Strip"
+      ],
+      "description": "Designed for international boardrooms and state diplomacy rooms. Features motorized pop-up AV consoles.",
+      "dimensions": "W 540cm x D 160cm x H 75cm",
+      "inStock": true,
+      "featured": true,
+      "badge": "Boardroom Flagship"
+    },
+    {
+      "id": "mf-pdm-01",
+      "name": "Prestige Keynote Speaker Podium",
+      "category": "Podiums",
+      "subtitle": "Architectural Lectern with Microphones & Custom Emblem Plate",
+      "price": 29000,
+      "rating": 4.96,
+      "reviewsCount": 11,
+      "image": "/images/mesterimage/photo_13_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "Speaker Lectern",
+        "Gooseneck Mic Ready",
+        "Brass Emblem"
+      ],
+      "materials": [
+        "Solid Walnut",
+        "Hand-Brushed Brass Faceplate",
+        "Leather Slope"
+      ],
+      "description": "Crafted for keynote addresses and press briefings. Features an angled leather-wrapped reading desk.",
+      "dimensions": "W 75cm x D 60cm x H 122cm",
+      "inStock": true
+    },
+    {
+      "id": "mf-cff-01",
+      "name": "Nouveau Sculptural Marble Coffee Table",
+      "category": "Coffee Tables",
+      "subtitle": "Floating Organic Marble Top on Fluted Walnut Legs",
+      "price": 21500,
+      "rating": 4.86,
+      "reviewsCount": 30,
+      "image": "/images/mesterimage/photo_14_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "Marble Top",
+        "Sculptural Base",
+        "Lounge Centerpiece"
+      ],
+      "materials": [
+        "Carrara White Marble",
+        "Solid American Walnut"
+      ],
+      "description": "A striking focal piece for executive waiting suites and penthouse living rooms.",
+      "dimensions": "W 140cm x D 80cm x H 38cm",
+      "inStock": true
+    },
+    {
+      "id": "mf-chr-01",
+      "name": "Presidential Ergonomic Executive Chair",
+      "category": "Office Chairs",
+      "subtitle": "Top-Grain Italian Leather with Pneumatic Synchro-Tilt",
+      "price": 24500,
+      "originalPrice": 28000,
+      "rating": 4.97,
+      "reviewsCount": 68,
+      "image": "/images/mesterimage/photo_15_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "Full Leather",
+        "Ergonomic Support",
+        "Executive Seating"
+      ],
+      "materials": [
+        "100% Aniline Italian Hide",
+        "Polished Aluminum Chassis"
+      ],
+      "description": "Designed for 12+ hour intense boardroom focus. Features 4D adjustable armrests and active lumbar feedback.",
+      "dimensions": "W 68cm x D 65cm x H 125-135cm",
+      "inStock": true,
+      "featured": true,
+      "badge": "VIP Ergonomic Choice"
+    },
+    {
+      "id": "mf-sof-01",
+      "name": "Kensington Executive 3-Seater Chesterfield Sofa",
+      "category": "Office Sofas",
+      "subtitle": "Hand-Tufted Italian Leather with Solid Walnut Feet",
+      "price": 52000,
+      "originalPrice": 59000,
+      "rating": 4.94,
+      "reviewsCount": 42,
+      "image": "/images/mesterimage/photo_16_2026-08-25_17-40-51.jpg",
+      "tags": [
+        "Hand-Tufted",
+        "Chesterfield",
+        "Executive Lounge"
+      ],
+      "materials": [
+        "Top 2% Hand-Selected Italian Leather",
+        "Kiln-Dried Hardwood Frame"
+      ],
+      "description": "Classic British heritage refined for modern executive suites. Deep diamond button-tufting applied by hand.",
+      "dimensions": "W 240cm x D 98cm x H 78cm",
+      "inStock": true
+    }
+  ]
+}

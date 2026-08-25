@@ -1,0 +1,32 @@
+# Node modules & dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+
+# Environment files (Secrets & MongoDB URIs)
+.env
+.env.local
+.env.development.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Uploads / temp storage
+back end/uploads/*
+!back end/uploads/.gitkeep
+
+# IDE & System files
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
