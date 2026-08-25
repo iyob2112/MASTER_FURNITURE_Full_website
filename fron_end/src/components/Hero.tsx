@@ -50,7 +50,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
   const featuredProduct = itemsList.find((p) => p.id === activeItem.productId) || itemsList[0];
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-[#0A0C0F] py-16">
+    <section className="relative min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center overflow-hidden bg-[#070809] py-12 sm:py-16">
       {/* Background Image Carousel with Parallax Effect */}
       <div className="absolute inset-0 z-0">
         {heroItems.map((item, index) => (
@@ -63,46 +63,45 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
             <img
               src={item.image}
               alt={item.title}
-              className="w-full h-full object-cover object-center filter brightness-[0.45] contrast-105"
+              className="w-full h-full object-cover object-center filter brightness-[0.4] contrast-110"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-[#0B0D10]/40 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D10]/90 via-[#0B0D10]/50 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070809] via-[#070809]/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#070809]/95 via-[#070809]/60 to-transparent" />
           </div>
         ))}
       </div>
 
-      {/* Decorative Gold Glow Gradients */}
-      <div className="absolute top-1/4 left-10 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-80 h-80 bg-amber-600/10 rounded-full blur-[100px] pointer-events-none" />
+      {/* Decorative Glow Gradients */}
+      <div className="absolute top-1/4 left-10 w-96 h-96 bg-white/5 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Hero Main Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 sm:py-12">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Text & CTA */}
-          <div className="lg:col-span-7 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3.5 py-1.5 rounded-full text-amber-300 text-xs font-semibold tracking-wider uppercase backdrop-blur-md">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-full text-white text-xs font-semibold tracking-wider uppercase backdrop-blur-md">
+              <Sparkles className="w-3.5 h-3.5 text-white" />
               <span>MASTER FURNITURE — ማስተር ፉርኒቸር</span>
             </div>
 
             <h1 className="font-serif text-3xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.15]">
               WE PRIORITIZE <br />
-              <span className="gold-gradient-text">YOUR COMFORT !</span>
+              <span className="text-white underline decoration-white/30 underline-offset-8">YOUR COMFORT !</span>
             </h1>
 
-            <p className="text-amber-300/90 text-base sm:text-2xl font-serif tracking-wide">
+            <p className="text-zinc-200 text-base sm:text-2xl font-serif tracking-wide">
               ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !
             </p>
 
-            <p className="text-zinc-300 text-sm sm:text-lg max-w-2xl font-light leading-relaxed">
+            <p className="text-zinc-300 text-xs sm:text-base max-w-2xl font-light leading-relaxed">
               We design and craft high quality furniture that brings elegance, comfort and style to your home and office. Custom made in Addis Ababa with free delivery.
             </p>
 
-            {/* Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 pt-4 w-full">
+            {/* Mobile Touch Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2 w-full">
               <button
                 onClick={onExploreClick}
-                className="gold-gradient-bg text-black font-semibold text-sm sm:text-base px-8 py-4 rounded-full flex items-center justify-center gap-3 hover:scale-105 transition-all shadow-lg shadow-amber-500/20 w-full sm:w-auto"
+                className="bg-white text-black font-bold text-sm sm:text-base px-8 py-4 rounded-full flex items-center justify-center gap-3 hover:bg-zinc-200 active:scale-95 transition-all shadow-xl shadow-white/10 w-full sm:w-auto"
               >
                 <span>Explore Products</span>
                 <ArrowRight className="w-4 h-4" />
@@ -112,46 +111,46 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
                 href="https://wa.me/251911069599"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-2 border-amber-500 text-amber-300 bg-amber-500/10 hover:bg-amber-500 hover:text-black font-semibold text-sm sm:text-base px-7 py-4 rounded-full flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-amber-500/20 hover:scale-105 w-full sm:w-auto"
+                className="border-2 border-white text-white bg-white/10 hover:bg-white hover:text-black font-bold text-sm sm:text-base px-7 py-4 rounded-full flex items-center justify-center gap-2.5 transition-all active:scale-95 shadow-xl w-full sm:w-auto"
               >
-                <Sparkles className="w-4 h-4 text-amber-400" />
+                <Sparkles className="w-4 h-4 text-white" />
                 <span>Order on WhatsApp</span>
               </a>
             </div>
 
             {/* Heritage Stats Row */}
-            <div className="grid grid-cols-3 gap-6 pt-10 border-t border-white/10 max-w-xl">
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-white/15 max-w-xl">
               <div>
-                <span className="block font-serif text-2xl sm:text-3xl font-bold text-amber-400">30+</span>
-                <span className="text-xs text-zinc-400">Years Craftsmanship</span>
+                <span className="block font-serif text-2xl sm:text-3xl font-bold text-white">30+</span>
+                <span className="text-[11px] sm:text-xs text-zinc-400">Years Craftsmanship</span>
               </div>
               <div>
-                <span className="block font-serif text-2xl sm:text-3xl font-bold text-amber-400">15,000+</span>
-                <span className="text-xs text-zinc-400">Bespoke Residences</span>
+                <span className="block font-serif text-2xl sm:text-3xl font-bold text-white">15,000+</span>
+                <span className="text-[11px] sm:text-xs text-zinc-400">Bespoke Residences</span>
               </div>
               <div>
-                <span className="block font-serif text-2xl sm:text-3xl font-bold text-amber-400">100%</span>
-                <span className="text-xs text-zinc-400">Lifetime Warranty</span>
+                <span className="block font-serif text-2xl sm:text-3xl font-bold text-white">100%</span>
+                <span className="text-[11px] sm:text-xs text-zinc-400">Lifetime Warranty</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Floating Product Card Preview */}
-          <div className="lg:col-span-5 hidden sm:block">
-            <div className="glass-dark p-6 rounded-3xl border border-amber-500/30 shadow-2xl relative group backdrop-blur-xl">
-              <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden mb-4">
+          <div className="lg:col-span-5 hidden lg:block">
+            <div className="glass-dark p-6 rounded-3xl border border-white/20 shadow-2xl relative group backdrop-blur-xl">
+              <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden mb-4 border border-white/10">
                 <img
                   src={heroItems[currentSlide].image}
                   alt={heroItems[currentSlide].title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-amber-400 text-[11px] font-bold px-3 py-1 rounded-full border border-amber-500/30">
+                <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/20">
                   Featured Atelier Piece
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <h3 className="font-serif text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
+              <div className="space-y-2 text-left">
+                <h3 className="font-serif text-xl font-bold text-white group-hover:text-zinc-200 transition-colors">
                   {heroItems[currentSlide].title}
                 </h3>
                 <p className="text-xs text-zinc-400 line-clamp-1">
@@ -160,13 +159,13 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
                 <div className="flex items-center justify-between pt-3 border-t border-white/10">
                   <div>
                     <span className="text-[10px] text-zinc-400 uppercase tracking-widest block">Starting From</span>
-                    <span className="font-serif text-2xl font-bold text-amber-400">
+                    <span className="font-serif text-2xl font-bold text-white">
                       ETB {featuredProduct.price.toLocaleString()}
                     </span>
                   </div>
                   <button
                     onClick={() => onQuickView(featuredProduct)}
-                    className="flex items-center gap-2 bg-white/10 hover:bg-amber-500 hover:text-black text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-all"
+                    className="flex items-center gap-2 bg-white text-black hover:bg-zinc-200 text-xs font-semibold px-4 py-2.5 rounded-full transition-all"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Quick View</span>
@@ -175,14 +174,14 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
               </div>
 
               {/* Slider Dots & Navigation Controls */}
-              <div className="flex items-center justify-between mt-5 pt-4 border-t border-white/5">
+              <div className="flex items-center justify-between mt-5 pt-4 border-t border-white/10">
                 <div className="flex items-center gap-2">
                   {heroItems.map((_, i) => (
                     <button
                       key={i}
                       onClick={() => setCurrentSlide(i)}
                       className={`h-2 rounded-full transition-all ${
-                        i === currentSlide ? 'w-8 bg-amber-400' : 'w-2 bg-zinc-600 hover:bg-zinc-400'
+                        i === currentSlide ? 'w-8 bg-white' : 'w-2 bg-zinc-700 hover:bg-zinc-500'
                       }`}
                     />
                   ))}
@@ -190,13 +189,13 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setCurrentSlide((prev) => (prev - 1 + heroItems.length) % heroItems.length)}
-                    className="w-8 h-8 rounded-full bg-white/5 hover:bg-amber-500/20 hover:text-amber-400 text-zinc-400 flex items-center justify-center transition-colors"
+                    className="w-8 h-8 rounded-full bg-white/10 hover:bg-white hover:text-black text-white flex items-center justify-center transition-colors border border-white/20"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setCurrentSlide((prev) => (prev + 1) % heroItems.length)}
-                    className="w-8 h-8 rounded-full bg-white/5 hover:bg-amber-500/20 hover:text-amber-400 text-zinc-400 flex items-center justify-center transition-colors"
+                    className="w-8 h-8 rounded-full bg-white/10 hover:bg-white hover:text-black text-white flex items-center justify-center transition-colors border border-white/20"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

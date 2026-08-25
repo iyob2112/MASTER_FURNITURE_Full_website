@@ -2,12 +2,12 @@
 
 @layer base {
   :root {
-    --bg-main: #0B0D10;
-    --bg-card: #14171E;
-    --gold-primary: #D4AF37;
-    --gold-light: #F3E5AB;
-    --gold-dark: #AA820A;
-    --text-primary: #F8F7F4;
+    --bg-main: #070809;
+    --bg-card: #111317;
+    --mono-white: #FFFFFF;
+    --mono-light: #F3F4F6;
+    --mono-dark: #121418;
+    --text-primary: #FFFFFF;
     --text-secondary: #9CA3AF;
   }
 
@@ -20,38 +20,39 @@
   }
 }
 
-/* Custom Utilities */
+/* Custom Utilities — Pure White & Black Theme */
 .gold-gradient-text {
-  background: linear-gradient(135deg, #F5E0A3 0%, #D4AF37 50%, #A37F14 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, #E5E7EB 50%, #9CA3AF 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-gradient-bg {
-  background: linear-gradient(135deg, #D4AF37 0%, #B89320 100%);
+  background: #FFFFFF;
+  color: #000000;
 }
 
 .gold-gradient-border {
-  border-image: linear-gradient(135deg, #D4AF37, #4A3C10) 1;
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .glass-dark {
-  background: rgba(20, 23, 30, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.15);
+  background: rgba(12, 14, 18, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .glass-card {
-  background: rgba(25, 29, 38, 0.6);
+  background: rgba(18, 20, 26, 0.7);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glass-card:hover {
-  border-color: rgba(212, 175, 55, 0.4);
-  box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 30px -10px rgba(255, 255, 255, 0.1);
   transform: translateY(-4px);
 }
 
@@ -62,22 +63,22 @@
 }
 
 .animate-shimmer {
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(212,175,55,0.15) 50%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 100%);
   background-size: 200% 100%;
   animation: shimmer 3s infinite;
 }
 
 /* Scrollbar customization */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0D10;
+  background: #070809;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2A2F3D;
+  background: #272A30;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4AF37;
+  background: #FFFFFF;
 }

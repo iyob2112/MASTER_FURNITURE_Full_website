@@ -19,45 +19,45 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#06080B] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section id="contact" className="py-20 sm:py-24 bg-[#050608] relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-4 py-1.5 rounded-full text-amber-300 text-xs font-semibold uppercase tracking-widest">
-            <Mail className="w-4 h-4 text-amber-400" />
+          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-white text-xs font-semibold uppercase tracking-widest">
+            <Mail className="w-4 h-4 text-white" />
             <span>Contact Us</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            Let&apos;s Talk <span className="gold-gradient-text">Furniture</span>
+            Let&apos;s Talk <span className="text-white underline decoration-white/30">Furniture</span>
           </h2>
-          <p className="text-zinc-300 text-sm sm:text-base font-light max-w-2xl mx-auto leading-relaxed">
+          <p className="text-zinc-300 text-xs sm:text-base font-light max-w-2xl mx-auto leading-relaxed">
             Tell us your space and requirements and we will build furniture that fits. Message us on WhatsApp or Telegram for a fast reply.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-12 text-left">
+        <div className="grid lg:grid-cols-12 gap-8 sm:gap-12 text-left">
           {/* Flagship Contact Details & Action Buttons */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="glass-dark p-8 rounded-3xl border border-amber-500/20 space-y-6">
-              <h3 className="font-serif text-xl font-bold text-amber-400">Direct Contact</h3>
+            <div className="glass-dark p-6 sm:p-8 rounded-3xl border border-white/20 space-y-6">
+              <h3 className="font-serif text-xl font-bold text-white">Direct Contact</h3>
 
               <div className="space-y-5 text-sm">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                  <div className="p-3 rounded-xl bg-white/10 text-white border border-white/20">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <strong className="text-white block font-semibold text-xs uppercase tracking-wider text-zinc-400">Call Us</strong>
-                    <a href="tel:0911069599" className="text-white font-serif text-lg hover:text-amber-400 transition-colors">0911069599</a>
+                    <a href="tel:0911069599" className="text-white font-serif text-lg hover:underline transition-colors">0911069599</a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                  <div className="p-3 rounded-xl bg-white/10 text-white border border-white/20">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
                     <strong className="text-white block font-semibold text-xs uppercase tracking-wider text-zinc-400">Email Us</strong>
-                    <a href="mailto:info@masterfurniture.com" className="text-zinc-300 text-sm hover:text-amber-400 transition-colors">info@masterfurniture.com</a>
+                    <a href="mailto:info@masterfurniture.com" className="text-zinc-300 text-sm hover:underline transition-colors">info@masterfurniture.com</a>
                   </div>
                 </div>
 
@@ -66,7 +66,7 @@ export const ContactSection: React.FC = () => {
                     href="https://wa.me/251911069599"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full border-2 border-amber-500 text-amber-300 bg-amber-500/10 hover:bg-amber-500 hover:text-black font-semibold py-3.5 px-6 rounded-2xl text-xs flex items-center justify-center gap-3 transition-all shadow-lg shadow-amber-500/20"
+                    className="w-full border-2 border-white text-white bg-white/10 hover:bg-white hover:text-black font-bold py-3.5 px-6 rounded-2xl text-xs flex items-center justify-center gap-3 transition-all shadow-lg active:scale-95"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>WhatsApp — Chat with our team</span>
@@ -76,7 +76,7 @@ export const ContactSection: React.FC = () => {
                     href="https://t.me/Masterdesign99"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-sky-600 hover:bg-sky-500 text-white font-semibold py-3.5 px-6 rounded-2xl text-xs flex items-center justify-center gap-3 transition-all shadow-lg shadow-sky-600/20"
+                    className="w-full bg-white text-black hover:bg-zinc-200 font-bold py-3.5 px-6 rounded-2xl text-xs flex items-center justify-center gap-3 transition-all shadow-lg active:scale-95"
                   >
                     <Send className="w-4 h-4" />
                     <span>Telegram — Message us on Telegram</span>
@@ -85,8 +85,8 @@ export const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border border-white/5 space-y-2 text-xs text-zinc-300">
-              <div className="flex items-center gap-2 text-amber-400 font-semibold">
+            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-2 text-xs text-zinc-300">
+              <div className="flex items-center gap-2 text-white font-bold">
                 <Clock className="w-4 h-4" />
                 <span>Free Space Measurement & Delivery</span>
               </div>
@@ -95,7 +95,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Contact Inquiry Form */}
-          <div className="lg:col-span-7 glass-dark p-8 rounded-3xl border border-amber-500/30">
+          <div className="lg:col-span-7 glass-dark p-6 sm:p-8 rounded-3xl border border-white/20">
             {!submitted ? (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <h3 className="font-serif text-2xl font-bold text-white mb-2">Send Direct Inquiry</h3>
@@ -109,7 +109,7 @@ export const ContactSection: React.FC = () => {
                       placeholder="e.g. Director Yonas"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                      className="w-full bg-zinc-950 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white"
                     />
                   </div>
 
@@ -121,7 +121,7 @@ export const ContactSection: React.FC = () => {
                       placeholder="yonas@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                      className="w-full bg-zinc-950 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white"
                     />
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export const ContactSection: React.FC = () => {
                       placeholder="+251 91 100 0000"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                      className="w-full bg-zinc-950 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white"
                     />
                   </div>
 
@@ -144,7 +144,7 @@ export const ContactSection: React.FC = () => {
                     <select
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                      className="w-full bg-zinc-950 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white"
                     >
                       <option>1. Reception Desks</option>
                       <option>2. Standard Office Tables</option>
@@ -172,13 +172,13 @@ export const ContactSection: React.FC = () => {
                     placeholder="Describe your floorplan, wood finish preference (e.g. Solid Walnut, Marble), and target delivery timeframe..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                    className="w-full bg-zinc-950 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-white"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full gold-gradient-bg text-black font-semibold py-3.5 rounded-xl text-xs sm:text-sm shadow-xl shadow-amber-500/20 hover:brightness-110 transition-all flex items-center justify-center gap-2"
+                  className="w-full bg-white text-black font-bold py-3.5 rounded-xl text-xs sm:text-sm shadow-xl hover:bg-zinc-200 transition-all flex items-center justify-center gap-2 active:scale-95"
                 >
                   <Send className="w-4 h-4" />
                   <span>Dispatch Message to Atelier Senior Director</span>
@@ -186,7 +186,7 @@ export const ContactSection: React.FC = () => {
               </form>
             ) : (
               <div className="text-center py-12 space-y-4 animate-in zoom-in-95">
-                <div className="w-16 h-16 rounded-full gold-gradient-bg mx-auto flex items-center justify-center text-black shadow-xl">
+                <div className="w-16 h-16 rounded-full bg-white text-black mx-auto flex items-center justify-center shadow-xl">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-serif text-2xl font-bold text-white">Inquiry Dispatched Successfully</h3>
@@ -195,7 +195,7 @@ export const ContactSection: React.FC = () => {
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="gold-gradient-bg text-black font-semibold px-6 py-2.5 rounded-full text-xs"
+                  className="bg-white text-black font-bold px-6 py-2.5 rounded-full text-xs hover:bg-zinc-200"
                 >
                   Send Another Message
                 </button>
