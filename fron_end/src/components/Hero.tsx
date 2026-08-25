@@ -74,15 +74,14 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
 
   return (
     <section className="relative min-h-[75vh] sm:min-h-[85vh] flex items-center justify-center overflow-hidden bg-gray-50 py-6 sm:py-16">
-      
+
       {/* Desktop Background Image Layer */}
       <div className="hidden lg:block absolute inset-0 z-0">
         {heroItems.map((item, idx) => (
           <div
             key={idx}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              idx === currentSlide ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
-            }`}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentSlide ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
+              }`}
           >
             <img
               src={item.image}
@@ -96,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-4 sm:py-12">
         <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
-          
+
           {/* Left Column: Text & CTA */}
           <div className="lg:col-span-6 space-y-4 sm:space-y-6 text-left">
             <div className="inline-flex items-center gap-2 bg-white border border-gray-300 px-3.5 py-1.5 rounded-full text-gray-900 text-[11px] sm:text-xs font-bold tracking-wider uppercase shadow-sm">
@@ -159,9 +158,8 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
                   <button
                     key={i}
                     onClick={() => setCurrentSlide(i)}
-                    className={`h-1.5 rounded-full transition-all ${
-                      i === currentSlide ? 'w-6 bg-black' : 'w-1.5 bg-gray-300'
-                    }`}
+                    className={`h-1.5 rounded-full transition-all ${i === currentSlide ? 'w-6 bg-black' : 'w-1.5 bg-gray-300'
+                      }`}
                   />
                 ))}
               </div>
@@ -248,9 +246,8 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
                     <button
                       key={i}
                       onClick={() => setCurrentSlide(i)}
-                      className={`h-1.5 rounded-full transition-all ${
-                        i === currentSlide ? 'w-6 bg-black' : 'w-1.5 bg-gray-300 hover:bg-gray-400'
-                      }`}
+                      className={`h-1.5 rounded-full transition-all ${i === currentSlide ? 'w-6 bg-black' : 'w-1.5 bg-gray-300 hover:bg-gray-400'
+                        }`}
                     />
                   ))}
                 </div>
