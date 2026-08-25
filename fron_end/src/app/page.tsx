@@ -3,11 +3,12 @@
 import React, { useState, useMemo } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
-import { AboutUsSection } from '@/components/AboutUsSection';
-import { InteractiveRoomVisualizer } from '@/components/InteractiveRoomVisualizer';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductQuickViewModal } from '@/components/ProductQuickViewModal';
+import { ShowroomModal } from '@/components/ShowroomModal';
+import { QuoteModal } from '@/components/QuoteModal';
 import { FeaturedProjectsSection } from '@/components/FeaturedProjectsSection';
+import { AboutUsSection } from '@/components/AboutUsSection';
 import { ManufacturingProcessSection } from '@/components/ManufacturingProcessSection';
 import { CraftsmanshipSection } from '@/components/CraftsmanshipSection';
 import { TeamSection } from '@/components/TeamSection';
@@ -15,11 +16,10 @@ import { TestimonialsSection } from '@/components/TestimonialsSection';
 import { FaqSection } from '@/components/FaqSection';
 import { NewsBlogSection } from '@/components/NewsBlogSection';
 import { ContactSection } from '@/components/ContactSection';
-import { ShowroomModal } from '@/components/ShowroomModal';
-import { QuoteModal } from '@/components/QuoteModal';
 import { Footer } from '@/components/Footer';
+
 import { PRODUCTS, CATEGORIES } from '@/data/products';
-import { Product, ColorSwatch, Category } from '@/types';
+import { Product, Category } from '@/types';
 import { Sparkles, SlidersHorizontal, Layers, Search, Building2 } from 'lucide-react';
 
 export default function Home() {
@@ -76,7 +76,7 @@ export default function Home() {
   }, [selectedCategory, searchQuery, sortBy, liveProducts]);
 
   return (
-    <div className="min-h-screen bg-[#0B0D10] text-[#F8F7F4] font-sans flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+    <div className="min-h-screen bg-white text-gray-900 font-sans flex flex-col selection:bg-gray-200 selection:text-gray-900">
       {/* Header Navbar */}
       <Navbar
         onOpenShowroomModal={() => setShowroomOpen(true)}
@@ -102,20 +102,17 @@ export default function Home() {
       {/* About Us & Our Story */}
       <AboutUsSection />
 
-      {/* 3D Visualizer Showcase */}
-      {/* <InteractiveRoomVisualizer onOpenQuote={() => setQuoteOpen(true)} /> */}
-
       {/* Catalog Showcase Section — All Products & 14 Office Partitions */}
-      <section id="catalog" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-10">
+      <section id="catalog" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-gray-200">
           <div className="space-y-2 text-left">
-            <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3.5 py-1 rounded-full text-amber-400 text-xs font-semibold uppercase tracking-wider">
-              <Layers className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 bg-gray-100 border border-gray-300 px-3.5 py-1 rounded-full text-gray-700 text-xs font-semibold uppercase tracking-wider">
+              <Layers className="w-3.5 h-3.5 text-gray-900" />
               <span>Full Executive Furniture Catalog • 14 Partitions</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight">
-              All Products & <span className="gold-gradient-text">Partitions Showcase</span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight">
+              All Products & <span className="text-gray-600">Partitions Showcase</span>
             </h2>
           </div>
 
@@ -127,19 +124,19 @@ export default function Home() {
                 placeholder="Search products..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-zinc-900 border border-white/10 rounded-full pl-4 pr-9 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400"
+                className="w-full bg-white border border-gray-300 rounded-full pl-4 pr-9 py-2 text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:border-black shadow-sm"
               />
-              <Search className="w-3.5 h-3.5 text-amber-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2" />
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
-              <SlidersHorizontal className="w-4 h-4 text-amber-400 shrink-0" />
+              <SlidersHorizontal className="w-4 h-4 text-gray-600 shrink-0" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="w-full sm:w-auto bg-zinc-900 border border-white/10 rounded-full px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400"
+                className="w-full sm:w-auto bg-white border border-gray-300 rounded-full px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-black shadow-sm"
               >
-                <option value="featured">Featured Atelier Order</option>
+                <option value="featured">Featured Order</option>
                 <option value="price-low">Price (ETB): Low to High</option>
                 <option value="price-high">Price (ETB): High to Low</option>
                 <option value="rating">Highest Rated</option>
@@ -155,8 +152,8 @@ export default function Home() {
               key={cat.name}
               onClick={() => setSelectedCategory(cat.name)}
               className={`px-4 py-2.5 rounded-full text-xs font-semibold shrink-0 transition-all border ${selectedCategory === cat.name
-                ? 'gold-gradient-bg text-black border-amber-400 shadow-lg shadow-amber-500/20 scale-105'
-                : 'glass-card text-zinc-300 hover:text-amber-400 hover:border-amber-500/30'
+                ? 'bg-black text-white border-black shadow-md scale-105'
+                : 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200 hover:text-black'
                 }`}
             >
               <span>{cat.name}</span>
@@ -167,15 +164,15 @@ export default function Home() {
 
         {/* Products Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="text-center py-20 glass-dark rounded-3xl border border-white/5 space-y-4">
-            <Sparkles className="w-10 h-10 text-amber-400 mx-auto" />
-            <h3 className="font-serif text-xl font-bold text-white">No Furniture Pieces Found</h3>
-            <p className="text-xs text-zinc-400 max-w-sm mx-auto">
-              Contact our team directly to inquire about available furniture items or place a quote request.
+          <div className="text-center py-20 bg-gray-50 rounded-3xl border border-gray-200 space-y-4">
+            <Sparkles className="w-10 h-10 text-gray-500 mx-auto" />
+            <h3 className="font-serif text-xl font-bold text-gray-900">No Furniture Pieces Found</h3>
+            <p className="text-xs text-gray-500 max-w-sm mx-auto">
+              Contact our team directly to inquire about available furniture items or place a custom order.
             </p>
             <button
               onClick={() => setQuoteOpen(true)}
-              className="gold-gradient-bg text-black font-semibold px-6 py-2.5 rounded-full text-xs"
+              className="bg-black text-white font-semibold px-6 py-2.5 rounded-full text-xs hover:bg-gray-800"
             >
               Get a Quote
             </button>

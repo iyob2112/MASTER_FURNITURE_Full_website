@@ -9,7 +9,7 @@ export const ManufacturingProcessSection: React.FC = () => {
       number: '01',
       title: 'Hardwood & Slab Selection',
       icon: TreePine,
-      description: 'Hand-selecting kiln-dried FSC® Appalachian walnut and vein-matched Carrara marble slabs inspected for zero structural fissures.'
+      description: 'Hand-selecting kiln-dried Appalachian walnut and vein-matched Carrara marble slabs inspected for zero structural fissures.'
     },
     {
       number: '02',
@@ -25,25 +25,25 @@ export const ManufacturingProcessSection: React.FC = () => {
     },
     {
       number: '04',
-      title: 'White-Glove VIP Crate Export',
+      title: 'White-Glove VIP Delivery',
       icon: Truck,
-      description: 'Double-walled protective climate-controlled crating for air & sea freight with inside assembly guaranteed.'
+      description: 'Double-walled protective packaging for Addis Ababa & nationwide delivery with on-site assembly guaranteed.'
     }
   ];
 
   return (
-    <section id="manufacturing" className="py-24 bg-[#08090C] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section id="manufacturing" className="py-20 sm:py-24 bg-white relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-4 py-1.5 rounded-full text-amber-300 text-xs font-semibold uppercase tracking-widest">
-            <Sparkles className="w-4 h-4 text-amber-400" />
+          <div className="inline-flex items-center gap-2 bg-gray-100 border border-gray-300 px-4 py-1.5 rounded-full text-gray-800 text-xs font-semibold uppercase tracking-widest">
+            <Sparkles className="w-4 h-4 text-gray-900" />
             <span>Precision Manufacturing Process</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            From Raw Log to <span className="gold-gradient-text">Executive Masterpiece</span>
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight">
+            From Raw Timber to <span className="text-gray-900 underline decoration-gray-400">Executive Masterpiece</span>
           </h2>
-          <p className="text-zinc-400 text-sm sm:text-base font-light">
-            Our state-of-the-art European atelier combines centuries-old artisan joinery with advanced 5-axis CNC spatial precision.
+          <p className="text-gray-600 text-sm sm:text-base font-light">
+            Our atelier combines centuries-old artisan joinery with advanced spatial precision.
           </p>
         </div>
 
@@ -53,22 +53,22 @@ export const ManufacturingProcessSection: React.FC = () => {
             return (
               <div
                 key={step.number}
-                className="glass-card p-6 rounded-3xl border border-white/5 hover:border-amber-500/30 space-y-4 text-left relative group"
+                className="bg-white p-6 rounded-3xl border border-gray-200 hover:border-gray-400 space-y-4 text-left relative group shadow-sm hover:shadow-md transition-all"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-serif text-3xl font-bold text-amber-500/40 group-hover:text-amber-400 transition-colors">
+                  <span className="font-serif text-3xl font-bold text-gray-300 group-hover:text-gray-900 transition-colors">
                     {step.number}
                   </span>
-                  <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                  <div className="p-3 rounded-2xl bg-gray-100 text-gray-900 border border-gray-200">
                     <Icon className="w-5 h-5" />
                   </div>
                 </div>
 
-                <h3 className="font-serif text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
+                <h3 className="font-serif text-lg font-bold text-gray-900 group-hover:text-gray-600 transition-colors">
                   {step.title}
                 </h3>
 
-                <p className="text-xs text-zinc-400 font-light leading-relaxed">
+                <p className="text-xs text-gray-500 font-light leading-relaxed">
                   {step.description}
                 </p>
               </div>
