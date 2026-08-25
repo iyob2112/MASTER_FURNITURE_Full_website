@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Star, Eye, ArrowRight, Compass } from 'lucide-react';
+import { Star, Eye, Layers } from 'lucide-react';
 import { Product, ColorSwatch } from '@/types';
 
 interface ProductCardProps {
@@ -21,16 +21,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   );
 
   return (
-    <div className="group glass-card bg-white rounded-2xl overflow-hidden border border-gray-200 hover:border-gray-400 transition-all duration-300 flex flex-col justify-between text-left shadow-sm hover:shadow-xl">
+    <div className="group bg-white rounded-2xl overflow-hidden border border-gray-200 hover:border-gray-400 transition-all duration-300 flex flex-col justify-between text-left shadow-sm hover:shadow-xl">
       <div>
-        {/* Product Image Container */}
-        <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden cursor-pointer" onClick={() => onQuickView(product)}>
+        {/* Product Image Container — Full Image view without cropping */}
+        <div className="relative aspect-[4/3] bg-gray-50 overflow-hidden cursor-pointer flex items-center justify-center p-3" onClick={() => onQuickView(product)}>
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity" />
 
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-1 z-10">
@@ -45,7 +44,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
 
           {/* Quick Specs Overlay Trigger */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30 backdrop-blur-[2px]">
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20 backdrop-blur-[2px]">
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -101,24 +100,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
       </div>
 
-      {/* Card Footer — Price & View Specs Button */}
+      {/* Card Footer — Inquiry Spec Sheet Button without Price */}
       <div className="p-4 sm:p-5 pt-0 mt-auto flex items-center justify-between border-t border-gray-100 pt-4">
-        <div>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-sm sm:text-base font-bold text-gray-900 font-mono">
-              ETB {product.price.toLocaleString()}
-            </span>
-            {product.originalPrice && (
-              <span className="text-xs text-gray-400 line-through font-mono">
-                ETB {product.originalPrice.toLocaleString()}
-              </span>
-            )}
-          </div>
+        <div className="flex items-center gap-1 text-xs text-gray-500 font-mono">
+          <Layers className="w-3.5 h-3.5 text-gray-800" />
+          <span className="text-[11px] font-semibold text-gray-700">Custom Order</span>
         </div>
 
         <button
           onClick={() => onQuickView(product)}
-          className="bg-black text-white hover:bg-gray-800 px-3.5 py-2 sm:px-4 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
+          className="bg-black text-white hover:bg-gray-800 px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
         >
           <Eye className="w-3.5 h-3.5" />
           <span>View Specs</span>

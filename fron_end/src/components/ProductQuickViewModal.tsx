@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, Building2, Eye } from 'lucide-react';
+import { X, Building2, Eye, Layers } from 'lucide-react';
 import { Product, ColorSwatch } from '@/types';
 
 interface ProductQuickViewModalProps {
@@ -36,12 +36,12 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
           <X className="w-5 h-5" />
         </button>
 
-        {/* Left Column - High Res Product Gallery Image */}
-        <div className="md:w-1/2 relative bg-gray-100 p-6 flex items-center justify-center min-h-[280px] md:min-h-full">
+        {/* Left Column - High Res Product Gallery Image (Full View) */}
+        <div className="md:w-1/2 relative bg-gray-50 p-6 flex items-center justify-center min-h-[280px] md:min-h-full">
           <img
             src={selectedColor?.image || product.image}
             alt={product.name}
-            className="w-full h-full object-cover rounded-2xl border border-gray-200 shadow-md"
+            className="w-full h-full object-contain rounded-2xl border border-gray-200 shadow-sm"
           />
           <div className="absolute bottom-6 left-6 bg-white/95 border border-gray-300 px-3.5 py-1.5 rounded-full text-[11px] font-mono text-gray-800 backdrop-blur-md flex items-center gap-2 shadow-sm">
             <Building2 className="w-3.5 h-3.5 text-gray-900" />
@@ -61,16 +61,6 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
             <p className="text-xs text-gray-600 font-medium tracking-wide">
               {product.subtitle}
             </p>
-            <div className="flex items-baseline gap-2 pt-1">
-              <span className="text-xl font-bold text-gray-900 font-mono">
-                ETB {product.price.toLocaleString()}
-              </span>
-              {product.originalPrice && (
-                <span className="text-sm text-gray-400 line-through font-mono">
-                  ETB {product.originalPrice.toLocaleString()}
-                </span>
-              )}
-            </div>
           </div>
 
           <p className="text-gray-600 text-xs sm:text-sm leading-relaxed font-light">
@@ -138,14 +128,14 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
           )}
 
           {/* Direct Order on WhatsApp CTA */}
-          <div className="pt-4 border-t border-gray-200">
+          <div className="pt-4 border-t border-gray-200 space-y-3">
             <a
               href={`https://wa.me/251911069599?text=${encodeURIComponent(`Hello Master Furniture, I am interested in ${product.name}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full font-bold py-4 px-6 rounded-2xl text-sm flex items-center justify-center gap-2.5 border-2 border-gray-900 text-gray-900 bg-white hover:bg-black hover:text-white transition-all shadow-md active:scale-95"
+              className="w-full font-bold py-3.5 px-6 rounded-2xl text-sm flex items-center justify-center gap-2.5 bg-black text-white hover:bg-gray-800 transition-all shadow-md active:scale-95"
             >
-              <span>Order on WhatsApp</span>
+              <span>Inquire & Order on WhatsApp</span>
             </a>
           </div>
 
