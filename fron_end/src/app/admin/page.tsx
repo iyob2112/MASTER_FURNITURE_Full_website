@@ -15,6 +15,7 @@ import {
   Settings,
   Lock,
   ArrowLeft,
+  Layers,
 } from 'lucide-react';
 import { Product } from '@/types';
 import { CATEGORIES } from '@/data/products';
@@ -41,7 +42,7 @@ export default function AdminPage() {
     phone: '0911069599',
     email: 'info@masterfurniture.com',
     telegram: '@masterfurniture',
-    aboutStory: 'We design and craft high quality furniture that brings elegance, comfort and style to your home and office.',
+    aboutStory: 'High quality custom furniture for home and office. Built in Addis Ababa with free delivery.',
   });
 
   // Product form
@@ -49,7 +50,7 @@ export default function AdminPage() {
     name: '',
     subtitle: '',
     category: 'Standard Office Tables',
-    price: 25000,
+    price: 0,
     originalPrice: undefined,
     image: '/images/mesterimage/photo_11_2026-08-25_17-40-51.jpg',
     description: '',
@@ -177,7 +178,7 @@ export default function AdminPage() {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(productForm),
+        body: JSON.stringify({ ...productForm, price: productForm.price || 0 }),
       });
 
       const data = await res.json();
@@ -386,7 +387,7 @@ export default function AdminPage() {
                   name: '',
                   subtitle: '',
                   category: 'Standard Office Tables',
-                  price: 25000,
+                  price: 0,
                   originalPrice: undefined,
                   image: '/images/mesterimage/photo_11_2026-08-25_17-40-51.jpg',
                   description: '',
@@ -430,7 +431,7 @@ export default function AdminPage() {
                     <tr>
                       <th className="py-4 px-6">Product</th>
                       <th className="py-4 px-6">Category Partition</th>
-                      <th className="py-4 px-6">Price (ETB)</th>
+                      <th className="py-4 px-6">Specification</th>
                       <th className="py-4 px-6">Status</th>
                       <th className="py-4 px-6 text-right">Actions</th>
                     </tr>
@@ -457,8 +458,8 @@ export default function AdminPage() {
                               {p.category}
                             </span>
                           </td>
-                          <td className="py-4 px-6 font-mono font-bold text-gray-900 text-sm">
-                            ETB {p.price.toLocaleString()}
+                          <td className="py-4 px-6 font-mono text-gray-600 text-xs">
+                            {p.dimensions || 'Standard Specs'}
                           </td>
                           <td className="py-4 px-6">
                             <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${p.inStock ? 'bg-emerald-100 border border-emerald-300 text-emerald-800' : 'bg-red-100 border border-red-300 text-red-800'}`}>
@@ -578,7 +579,7 @@ export default function AdminPage() {
                   Company About Us Story
                 </label>
                 <textarea
-                  rows={4}
+                  rows={3}
                   value={settingsForm.aboutStory}
                   onChange={(e) => setSettingsForm({ ...settingsForm, aboutStory: e.target.value })}
                   className="w-full bg-white border border-gray-300 rounded-xl p-4 text-sm text-gray-900 focus:outline-none focus:border-black leading-relaxed"
@@ -638,15 +639,14 @@ export default function AdminPage() {
 
                 <div>
                   <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
-                    Price in ETB (Birr)
+                    Dimensions / Specs
                   </label>
                   <input
-                    type="number"
-                    required
-                    value={productForm.price || ''}
-                    onChange={(e) => setProductForm({ ...productForm, price: Number(e.target.value) })}
-                    placeholder="45000"
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs text-gray-900 focus:outline-none focus:border-black font-mono"
+                    type="text"
+                    value={productForm.dimensions || ''}
+                    onChange={(e) => setProductForm({ ...productForm, dimensions: e.target.value })}
+                    placeholder="e.g. W: 240cm x D: 90cm x H: 75cm"
+                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs text-gray-900 focus:outline-none focus:border-black"
                   />
                 </div>
               </div>
@@ -693,7 +693,7 @@ export default function AdminPage() {
                     onChange={(e) => setProductForm({ ...productForm, featured: e.target.checked })}
                     className="rounded bg-white border-gray-300 text-black focus:ring-0"
                   />
-                  <span>Feature on Hero Carousel</span>
+                  <span>Feature on Hero Showcase</span>
                 </label>
 
                 <label className="flex items-center gap-2 text-xs text-gray-700 cursor-pointer">
