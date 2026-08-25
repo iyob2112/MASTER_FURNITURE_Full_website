@@ -247,14 +247,14 @@ export default function AdminPage() {
   if (!token) {
     return (
       <div className="min-h-screen bg-gray-50 text-gray-900 flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white rounded-3xl border border-gray-200 p-8 space-y-6 shadow-xl text-left">
+        <div className="w-full max-w-md bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 space-y-6 shadow-xl text-left">
           <div className="text-center space-y-3">
             <div className="w-16 h-16 rounded-2xl bg-white border border-gray-300 p-1.5 mx-auto shadow-md flex items-center justify-center">
               <img src="/images/mesterimage/logo.PNG" alt="Logo" className="w-full h-full object-contain" />
             </div>
             <div>
-              <h1 className="font-serif text-2xl font-bold tracking-tight text-gray-900">MASTER FURNITURE</h1>
-              <p className="text-xs text-gray-500 font-mono tracking-widest uppercase font-bold">Admin Management Console</p>
+              <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-gray-900">MASTER FURNITURE</h1>
+              <p className="text-[10px] sm:text-xs text-gray-500 font-mono tracking-widest uppercase font-bold">Admin Management Console</p>
             </div>
           </div>
 
@@ -317,38 +317,38 @@ export default function AdminPage() {
     <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col font-sans">
       {/* Toast Notification */}
       {notification && (
-        <div className={`fixed top-5 right-5 z-50 px-5 py-3 rounded-2xl shadow-xl border text-xs font-medium flex items-center gap-2.5 animate-in slide-in-from-top duration-300 ${notification.type === 'success' ? 'bg-emerald-900 text-white border-emerald-700' : 'bg-red-900 text-white border-red-700'}`}>
-          {notification.type === 'success' ? <CheckCircle2 className="w-4 h-4 text-emerald-300" /> : <AlertCircle className="w-4 h-4 text-red-300" />}
+        <div className={`fixed top-4 right-4 left-4 sm:left-auto z-50 px-5 py-3 rounded-2xl shadow-xl border text-xs font-medium flex items-center gap-2.5 animate-in slide-in-from-top duration-300 ${notification.type === 'success' ? 'bg-emerald-900 text-white border-emerald-700' : 'bg-red-900 text-white border-red-700'}`}>
+          {notification.type === 'success' ? <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" /> : <AlertCircle className="w-4 h-4 text-red-300 shrink-0" />}
           <span>{notification.message}</span>
         </div>
       )}
 
       {/* Top Admin Header Bar */}
-      <header className="bg-white border-b border-gray-200 py-4 px-6 sticky top-0 z-40 shadow-sm">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="h-10 w-10 rounded-xl bg-white border border-gray-300 p-1 flex items-center justify-center shadow-sm">
+      <header className="bg-white border-b border-gray-200 py-3.5 px-4 sm:px-6 sticky top-0 z-40 shadow-sm">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-xl bg-white border border-gray-300 p-1 flex items-center justify-center shadow-sm shrink-0">
               <img src="/images/mesterimage/logo.PNG" alt="Logo" className="w-full h-full object-contain" />
             </div>
             <div className="text-left">
-              <h1 className="font-serif text-lg font-bold text-gray-900 tracking-wider">MASTER FURNITURE</h1>
+              <h1 className="font-serif text-base sm:text-lg font-bold text-gray-900 tracking-wider">MASTER FURNITURE</h1>
               <span className="text-[10px] text-gray-500 font-mono tracking-widest uppercase font-bold block">Admin Portal</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-between sm:justify-end gap-2.5 sm:gap-4 border-t sm:border-t-0 pt-2 sm:pt-0 border-gray-100">
             <a
               href="/"
               target="_blank"
-              className="text-xs font-semibold text-gray-700 hover:text-black flex items-center gap-1.5 bg-gray-100 border border-gray-300 px-3.5 py-2 rounded-xl transition-all"
+              className="text-xs font-semibold text-gray-700 hover:text-black flex items-center gap-1.5 bg-gray-100 border border-gray-300 px-3 py-2 rounded-xl transition-all flex-1 sm:flex-none justify-center"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>View Public Live Site</span>
+              <span>Public Live Site</span>
             </a>
 
             <button
               onClick={handleLogout}
-              className="text-xs font-semibold text-red-600 hover:text-red-700 flex items-center gap-1.5 bg-red-50 border border-red-200 px-3.5 py-2 rounded-xl transition-all"
+              className="text-xs font-semibold text-red-600 hover:text-red-700 flex items-center gap-1.5 bg-red-50 border border-red-200 px-3 py-2 rounded-xl transition-all flex-1 sm:flex-none justify-center"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Log Out</span>
@@ -358,24 +358,24 @@ export default function AdminPage() {
       </header>
 
       {/* Main Admin Content Container */}
-      <main className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-1 space-y-8 text-left">
+      <main className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 space-y-6 sm:space-y-8 text-left">
         {/* Admin Navigation Tabs */}
-        <div className="flex items-center justify-between border-b border-gray-200 pb-4">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-b border-gray-200 pb-4">
+          <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-1 sm:pb-0">
             <button
               onClick={() => setActiveTab('products')}
-              className={`px-5 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all border ${activeTab === 'products' ? 'bg-black text-white border-black shadow-md' : 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200'}`}
+              className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all border shrink-0 ${activeTab === 'products' ? 'bg-black text-white border-black shadow-md' : 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200'}`}
             >
               <Package className="w-4 h-4" />
-              <span>Products & Partitions Manager</span>
+              <span>Products & Partitions</span>
             </button>
 
             <button
               onClick={() => setActiveTab('settings')}
-              className={`px-5 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all border ${activeTab === 'settings' ? 'bg-black text-white border-black shadow-md' : 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200'}`}
+              className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all border shrink-0 ${activeTab === 'settings' ? 'bg-black text-white border-black shadow-md' : 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200'}`}
             >
               <Settings className="w-4 h-4" />
-              <span>Website Copy & Slogans</span>
+              <span>Website Content</span>
             </button>
           </div>
 
@@ -397,19 +397,19 @@ export default function AdminPage() {
                 });
                 setEditingProduct({} as Product);
               }}
-              className="bg-black text-white font-semibold px-5 py-2.5 rounded-full text-xs flex items-center gap-2 hover:bg-gray-800 shadow-md transition-all active:scale-95"
+              className="bg-black text-white font-semibold px-4 py-2.5 sm:px-5 rounded-full text-xs flex items-center justify-center gap-2 hover:bg-gray-800 shadow-md transition-all active:scale-95 w-full sm:w-auto"
             >
               <Plus className="w-4 h-4" />
-              <span>Add New Furniture Item</span>
+              <span>Add New Item</span>
             </button>
           )}
         </div>
 
         {/* PRODUCTS MANAGEMENT TAB */}
         {activeTab === 'products' && (
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {/* Search Bar */}
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <div className="relative flex-1 max-w-md">
                 <input
                   type="text"
@@ -420,11 +420,11 @@ export default function AdminPage() {
                 />
                 <Search className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               </div>
-              <span className="text-xs text-gray-500 font-mono font-bold">Total Items: {filteredAdminProducts.length}</span>
+              <span className="text-xs text-gray-500 font-mono font-bold text-right sm:text-left">Total Items: {filteredAdminProducts.length}</span>
             </div>
 
-            {/* Products Data Table */}
-            <div className="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
+            {/* Desktop View Table (hidden on mobile) */}
+            <div className="hidden md:block bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-gray-100 text-gray-800 uppercase tracking-wider font-mono text-[11px] border-b border-gray-200">
@@ -440,7 +440,7 @@ export default function AdminPage() {
                     {filteredAdminProducts.length === 0 ? (
                       <tr>
                         <td colSpan={5} className="py-12 text-center text-gray-500">
-                          No products found. Click "Add New Furniture Item" to create one.
+                          No products found. Click "Add New Item" to create one.
                         </td>
                       </tr>
                     ) : (
@@ -463,7 +463,7 @@ export default function AdminPage() {
                           </td>
                           <td className="py-4 px-6">
                             <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${p.inStock ? 'bg-emerald-100 border border-emerald-300 text-emerald-800' : 'bg-red-100 border border-red-300 text-red-800'}`}>
-                              {p.inStock ? 'Active / In Stock' : 'Out of Stock'}
+                              {p.inStock ? 'Active' : 'Out of Stock'}
                             </span>
                           </td>
                           <td className="py-4 px-6 text-right space-x-2">
@@ -494,19 +494,72 @@ export default function AdminPage() {
                 </table>
               </div>
             </div>
+
+            {/* Mobile View Product Cards Grid (visible only on mobile/tablet) */}
+            <div className="block md:hidden space-y-3">
+              {filteredAdminProducts.length === 0 ? (
+                <div className="p-8 text-center bg-white rounded-2xl border border-gray-200 text-xs text-gray-500">
+                  No products found.
+                </div>
+              ) : (
+                filteredAdminProducts.map((p) => (
+                  <div key={p.id} className="bg-white p-4 rounded-2xl border border-gray-200 space-y-3 shadow-sm text-left">
+                    <div className="flex items-start gap-3">
+                      <img src={p.image} alt={p.name} className="w-16 h-16 object-cover rounded-xl border border-gray-200 shrink-0" />
+                      <div className="space-y-1 min-w-0 flex-1">
+                        <span className="bg-gray-100 text-gray-800 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border border-gray-200 inline-block">
+                          {p.category}
+                        </span>
+                        <h4 className="font-serif text-sm font-bold text-gray-900 truncate">{p.name}</h4>
+                        <span className="text-[10px] text-gray-400 font-mono block">ID: {p.id}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-2 border-t border-gray-100 text-xs">
+                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${p.inStock ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-red-100 text-red-800 border border-red-200'}`}>
+                        {p.inStock ? 'Active' : 'Out of Stock'}
+                      </span>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => {
+                            setIsNewProduct(false);
+                            setEditingProduct(p);
+                            setProductForm(p);
+                          }}
+                          className="px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-black hover:text-white text-gray-800 border border-gray-300 text-xs font-semibold flex items-center gap-1 transition-colors"
+                        >
+                          <Edit2 className="w-3.5 h-3.5" />
+                          <span>Edit</span>
+                        </button>
+
+                        <button
+                          onClick={() => handleDeleteProduct(p.id)}
+                          className="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-600 hover:text-white text-red-600 border border-red-200 text-xs font-semibold flex items-center gap-1 transition-colors"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
           </div>
         )}
 
         {/* WEBSITE COPY & SLOGANS TAB */}
         {activeTab === 'settings' && (
-          <div className="bg-white rounded-3xl border border-gray-200 p-8 space-y-6 max-w-3xl shadow-sm">
+          <div className="bg-white rounded-3xl border border-gray-200 p-5 sm:p-8 space-y-6 max-w-3xl shadow-sm text-left">
             <div className="space-y-1">
-              <h2 className="font-serif text-2xl font-bold text-gray-900">Live Website Content & Slogans</h2>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-gray-900">Website Content & Slogans</h2>
               <p className="text-xs text-gray-500">Update bilingual brand slogans, phone numbers, and company info.</p>
             </div>
 
-            <form onSubmit={handleSaveSettings} className="space-y-5">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <form onSubmit={handleSaveSettings} className="space-y-4 sm:space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-semibold text-gray-700 block mb-1.5 uppercase tracking-wider">
                     English Slogan
@@ -516,7 +569,7 @@ export default function AdminPage() {
                     required
                     value={settingsForm.sloganEn}
                     onChange={(e) => setSettingsForm({ ...settingsForm, sloganEn: e.target.value })}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-black"
+                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
                   />
                 </div>
 
@@ -529,12 +582,12 @@ export default function AdminPage() {
                     required
                     value={settingsForm.sloganAm}
                     onChange={(e) => setSettingsForm({ ...settingsForm, sloganAm: e.target.value })}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-black"
+                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="text-xs font-semibold text-gray-700 block mb-1.5 uppercase tracking-wider">
                     Phone Number
@@ -544,7 +597,7 @@ export default function AdminPage() {
                     required
                     value={settingsForm.phone}
                     onChange={(e) => setSettingsForm({ ...settingsForm, phone: e.target.value })}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-black"
+                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
                   />
                 </div>
 
@@ -557,7 +610,7 @@ export default function AdminPage() {
                     required
                     value={settingsForm.email}
                     onChange={(e) => setSettingsForm({ ...settingsForm, email: e.target.value })}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-black"
+                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
                   />
                 </div>
 
@@ -569,7 +622,7 @@ export default function AdminPage() {
                     type="text"
                     value={settingsForm.telegram}
                     onChange={(e) => setSettingsForm({ ...settingsForm, telegram: e.target.value })}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none focus:border-black"
+                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
                   />
                 </div>
               </div>
@@ -582,27 +635,27 @@ export default function AdminPage() {
                   rows={3}
                   value={settingsForm.aboutStory}
                   onChange={(e) => setSettingsForm({ ...settingsForm, aboutStory: e.target.value })}
-                  className="w-full bg-white border border-gray-300 rounded-xl p-4 text-sm text-gray-900 focus:outline-none focus:border-black leading-relaxed"
+                  className="w-full bg-white border border-gray-300 rounded-xl p-3 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black leading-relaxed"
                 />
               </div>
 
               <button
                 type="submit"
-                className="bg-black text-white hover:bg-gray-800 font-semibold px-8 py-3.5 rounded-xl text-xs flex items-center gap-2 transition-all shadow-md active:scale-95"
+                className="bg-black text-white hover:bg-gray-800 font-semibold px-6 py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 w-full sm:w-auto"
               >
                 <Save className="w-4 h-4" />
-                <span>Save & Publish Live Changes</span>
+                <span>Save Live Changes</span>
               </button>
             </form>
           </div>
         )}
       </main>
 
-      {/* EDIT / CREATE PRODUCT MODAL */}
+      {/* EDIT / CREATE PRODUCT MODAL (100% Mobile Responsive) */}
       {editingProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in">
-          <div className="relative w-full max-w-2xl bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 space-y-6 text-left max-h-[90vh] overflow-y-auto shadow-2xl">
-            <h2 className="font-serif text-2xl font-bold text-gray-900">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md animate-in fade-in">
+          <div className="relative w-full max-w-2xl bg-white border border-gray-200 rounded-3xl p-5 sm:p-8 space-y-5 text-left max-h-[92vh] overflow-y-auto shadow-2xl">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-gray-900">
               {isNewProduct ? 'Post New Furniture Item' : `Edit Item: ${productForm.name}`}
             </h2>
 
@@ -655,7 +708,7 @@ export default function AdminPage() {
                 <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
                   Image Path or Upload
                 </label>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                   <input
                     type="text"
                     required
@@ -664,7 +717,7 @@ export default function AdminPage() {
                     placeholder="/images/mesterimage/photo_11_2026-08-25_17-40-51.jpg"
                     className="flex-1 bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs text-gray-900 focus:outline-none focus:border-black"
                   />
-                  <label className="bg-gray-100 hover:bg-black hover:text-white border border-gray-300 text-gray-800 text-xs font-semibold px-4 py-2.5 rounded-xl cursor-pointer flex items-center gap-1.5 transition-all">
+                  <label className="bg-gray-100 hover:bg-black hover:text-white border border-gray-300 text-gray-800 text-xs font-semibold px-4 py-2.5 rounded-xl cursor-pointer flex items-center justify-center gap-1.5 transition-all">
                     <Upload className="w-4 h-4" />
                     <span>{uploadingImage ? 'Uploading...' : 'Upload'}</span>
                     <input type="file" accept="image/*" className="hidden" onChange={handleFileUpload} />
@@ -685,7 +738,7 @@ export default function AdminPage() {
                 />
               </div>
 
-              <div className="flex items-center gap-6 pt-2">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 pt-1">
                 <label className="flex items-center gap-2 text-xs text-gray-700 cursor-pointer">
                   <input
                     type="checkbox"
@@ -711,13 +764,13 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setEditingProduct(null)}
-                  className="px-5 py-2.5 rounded-xl text-xs font-semibold text-gray-500 hover:text-gray-900"
+                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-gray-500 hover:text-gray-900"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-black text-white hover:bg-gray-800 font-semibold px-6 py-2.5 rounded-xl text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition-all"
+                  className="bg-black text-white hover:bg-gray-800 font-semibold px-6 py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-all flex-1 sm:flex-none"
                 >
                   <Save className="w-4 h-4" />
                   <span>{isNewProduct ? 'Publish Product' : 'Save Changes'}</span>
