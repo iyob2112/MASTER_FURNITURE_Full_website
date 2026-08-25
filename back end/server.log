@@ -1,0 +1,4 @@
+◇ injected env (2) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+Master Furniture MongoDB Backend API running on http://localhost:5001
+Connected to MongoDB Database successfully at: mongodb://iyobmw_mw:Iyob123@ac-gwpzva4-shard-00-00.ay6thjo.mongodb.net:27017,ac-gwpzva4-shard-00-01.ay6thjo.mongodb.net:27017,ac-gwpzva4-shard-00-02.ay6thjo.mongodb.net:27017/master_furniture?ssl=true&authSource=admin&retryWrites=true&w=majority
+MongoDB already contains 15 products. Skipping re-seed.

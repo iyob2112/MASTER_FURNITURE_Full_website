@@ -40,7 +40,7 @@ const ProductSchema = new mongoose.Schema({
   name: { type: String, required: true },
   category: { type: String, required: true },
   subtitle: { type: String, default: '' },
-  price: { type: Number, required: true },
+  price: { type: Number, default: 0 },
   originalPrice: { type: Number },
   rating: { type: Number, default: 4.9 },
   reviewsCount: { type: Number, default: 12 },
@@ -60,9 +60,9 @@ const SettingSchema = new mongoose.Schema({
   sloganAm: { type: String, default: 'ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !' },
   phone: { type: String, default: '0911069599' },
   email: { type: String, default: 'info@masterfurniture.com' },
-  telegram: { type: String, default: '@Masterdesign99' },
+  telegram: { type: String, default: '@masterfurniture' },
   address: { type: String, default: 'Addis Ababa, Ethiopia' },
-  aboutStory: { type: String, default: 'We design and craft high quality furniture that brings elegance, comfort and style to your home and office.' }
+  aboutStory: { type: String, default: 'High quality custom furniture for home and office. Built in Addis Ababa with free delivery.' }
 }, { timestamps: true });
 
 const ProductModel = mongoose.model('Product', ProductSchema);
@@ -119,13 +119,13 @@ function writeJsonData(data) {
 
 // --- REST API ENDPOINTS ---
 
-// Admin Login
-app.post('/api/auth/login', (req, res) => {
+// Admin Login (supports both /api/admin/login and /api/auth/login)
+app.post(['/api/admin/login', '/api/auth/login'], (req, res) => {
   const { username, password } = req.body;
   if (username === 'admin' && (password === 'admin123' || password === 'masterfurniture2026')) {
     return res.json({ success: true, token: 'master-furniture-admin-token-2026', user: { username: 'admin', role: 'administrator' } });
   }
-  return res.status(401).json({ success: false, message: 'Invalid admin username or password' });
+  return res.status(401).json({ success: false, error: 'Invalid admin username or password', message: 'Invalid admin username or password' });
 });
 
 // GET all products (MongoDB + Fallback)
@@ -148,14 +148,15 @@ app.get('/api/products', async (req, res) => {
 app.post('/api/products', async (req, res) => {
   const newProductData = {
     id: 'mf-' + Date.now(),
-    name: req.body.name || 'New Executive Piece',
+    name: req.body.name || 'New Furniture Piece',
     category: req.body.category || 'Standard Office Tables',
     subtitle: req.body.subtitle || '',
-    price: Number(req.body.price) || 0,
-    originalPrice: req.body.originalPrice ? Number(req.body.originalPrice) : undefined,
-    rating: req.body.rating ? Number(req.body.rating) : 4.9,
-    reviewsCount: req.body.reviewsCount ? Number(req.body.reviewsCount) : 12,
+    price: req.body.price || 0,
+    originalPrice: req.body.originalPrice,
+    rating: req.body.rating || 4.9,
+    reviewsCount: req.body.reviewsCount || 12,
     image: req.body.image || '/images/mesterimage/photo_11_2026-08-25_17-40-51.jpg',
+    gallery: req.body.gallery || [],
     tags: req.body.tags || ['Master Built'],
     materials: req.body.materials || ['Kiln-Dried Hardwood'],
     description: req.body.description || '',
@@ -166,7 +167,6 @@ app.post('/api/products', async (req, res) => {
   };
 
   try {
-    // Always update JSON data file
     const fileData = readJsonData();
     fileData.products.unshift(newProductData);
     writeJsonData(fileData);
@@ -275,9 +275,8 @@ app.post('/api/upload', upload.single('image'), (req, res) => {
     return res.status(400).json({ success: false, message: 'No file uploaded' });
   }
   const imageUrl = `/images/uploads/${req.file.filename}`;
-  res.json({ success: true, imageUrl });
+  res.json({ success: true, url: imageUrl, imageUrl });
 });
-
 
 app.listen(PORT, () => {
   console.log(`Master Furniture MongoDB Backend API running on http://localhost:${PORT}`);
