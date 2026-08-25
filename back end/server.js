@@ -4,11 +4,11 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 const multer = require('multer');
+const mysql = require('mysql2/promise');
 const mongoose = require('mongoose');
 
 const app = express();
 const PORT = process.env.PORT || 5001;
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/master_furniture';
 
 app.use(cors());
 app.use(express.json());
@@ -34,91 +34,151 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-// --- MONGOOSE SCHEMAS & MODELS ---
-const ProductSchema = new mongoose.Schema({
-  id: { type: String, required: true, unique: true },
-  name: { type: String, required: true },
-  category: { type: String, required: true },
-  subtitle: { type: String, default: '' },
-  price: { type: Number, default: 0 },
-  originalPrice: { type: Number },
-  rating: { type: Number, default: 4.9 },
-  reviewsCount: { type: Number, default: 12 },
-  image: { type: String, required: true },
-  gallery: [{ type: String }],
-  tags: [{ type: String }],
-  materials: [{ type: String }],
-  description: { type: String, default: '' },
-  dimensions: { type: String, default: 'Standard Dimensions' },
-  inStock: { type: Boolean, default: true },
-  featured: { type: Boolean, default: false },
-  badge: { type: String, default: '' }
-}, { timestamps: true });
-
-const SettingSchema = new mongoose.Schema({
-  sloganEn: { type: String, default: 'WE PRIORITIZE YOUR COMFORT !' },
-  sloganAm: { type: String, default: 'ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !' },
-  phone: { type: String, default: '0911069599' },
-  email: { type: String, default: 'info@masterfurniture.com' },
-  telegram: { type: String, default: '@masterfurniture' },
-  address: { type: String, default: 'Addis Ababa, Ethiopia' },
-  aboutStory: { type: String, default: 'High quality custom furniture for home and office. Built in Addis Ababa with free delivery.' },
-  
-  // Dynamic Section Titles
-  heroTitle: { type: String, default: 'WE PRIORITIZE YOUR COMFORT !' },
-  heroSubtitle: { type: String, default: 'ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !' },
-  whyChooseTitle: { type: String, default: 'Why Choose Master Furniture?' },
-  whyChooseSubtitle: { type: String, default: 'Durable, expert craftsmanship, customer focused, and free delivery.' },
-  catalogTitle: { type: String, default: 'Furniture Catalog & Partitions' },
-  catalogSubtitle: { type: String, default: 'Explore custom office & home furniture partitions.' },
-  portfolioTitle: { type: String, default: 'Featured Portfolio & Client Projects' },
-  processTitle: { type: String, default: 'From Raw Timber to Executive Masterpiece' },
-  leadershipTitle: { type: String, default: 'Meet Our Atelier Leadership' },
-  trustTitle: { type: String, default: 'Trusted by Leaders Across Ethiopia' },
-  faqTitle: { type: String, default: 'Client Inquiries & Answers' },
-  newsTitle: { type: String, default: 'Latest News & Architectural Trends' },
-  contactTitle: { type: String, default: "Let's Talk Furniture" }
-}, { timestamps: true });
-
-const ProductModel = mongoose.model('Product', ProductSchema);
-const SettingModel = mongoose.model('Setting', SettingSchema);
-
+// --- DATABASE STATE TRACKING ---
+let mysqlPool = null;
+let isMysqlConnected = false;
 let isMongoConnected = false;
 
-// Connect to MongoDB
-mongoose.connect(MONGODB_URI)
-  .then(async () => {
-    isMongoConnected = true;
-    console.log(`Connected to MongoDB Database successfully at: ${MONGODB_URI}`);
-    await seedDatabase();
-  })
-  .catch((err) => {
-    console.warn(`MongoDB Connection Warning: ${err.message}. Operating in JSON fallback mode.`);
-  });
+// --- cPanel MySQL CONNECTION & INITIALIZATION ---
+async function initMySQL() {
+  const host = process.env.DB_HOST || 'localhost';
+  const user = process.env.DB_USER;
+  const password = process.env.DB_PASSWORD || '';
+  const database = process.env.DB_NAME || 'master_furniture';
+  const port = process.env.DB_PORT || 3306;
 
-// Seed Database from data.json ONLY IF MONGODB IS EMPTY
-async function seedDatabase() {
+  if (!user) {
+    console.log('No DB_USER provided in environment. Bypassing MySQL connection.');
+    return;
+  }
+
   try {
-    const productCount = await ProductModel.countDocuments();
-    if (productCount === 0 && fs.existsSync(DATA_FILE)) {
+    mysqlPool = mysql.createPool({
+      host,
+      user,
+      password,
+      database,
+      port,
+      waitForConnections: true,
+      connectionLimit: 10,
+      queueLimit: 0
+    });
+
+    const connection = await mysqlPool.getConnection();
+    console.log(`Connected to cPanel MySQL Database successfully: [${database}@${host}]`);
+    connection.release();
+    isMysqlConnected = true;
+
+    // Create Tables if not exist
+    await mysqlPool.query(`
+      CREATE TABLE IF NOT EXISTS products (
+        id VARCHAR(100) PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        category VARCHAR(100) NOT NULL,
+        subtitle TEXT,
+        price DECIMAL(10,2) DEFAULT 0,
+        originalPrice DECIMAL(10,2),
+        rating DECIMAL(3,2) DEFAULT 4.90,
+        reviewsCount INT DEFAULT 12,
+        image VARCHAR(500) NOT NULL,
+        gallery TEXT,
+        tags TEXT,
+        materials TEXT,
+        description TEXT,
+        dimensions VARCHAR(255) DEFAULT 'Standard Dimensions',
+        inStock TINYINT(1) DEFAULT 1,
+        featured TINYINT(1) DEFAULT 0,
+        badge VARCHAR(100) DEFAULT '',
+        createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    `);
+
+    await mysqlPool.query(`
+      CREATE TABLE IF NOT EXISTS settings (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        sloganEn VARCHAR(255),
+        sloganAm VARCHAR(255),
+        phone VARCHAR(50),
+        email VARCHAR(100),
+        telegram VARCHAR(100),
+        address VARCHAR(255),
+        aboutStory TEXT,
+        heroTitle VARCHAR(255),
+        heroSubtitle VARCHAR(255),
+        whyChooseTitle VARCHAR(255),
+        whyChooseSubtitle VARCHAR(255),
+        catalogTitle VARCHAR(255),
+        catalogSubtitle VARCHAR(255),
+        portfolioTitle VARCHAR(255),
+        processTitle VARCHAR(255),
+        leadershipTitle VARCHAR(255),
+        trustTitle VARCHAR(255),
+        faqTitle VARCHAR(255),
+        newsTitle VARCHAR(255),
+        contactTitle VARCHAR(255),
+        createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    `);
+
+    // Auto-seed MySQL from data.json if empty
+    const [rows] = await mysqlPool.query('SELECT COUNT(*) as count FROM products');
+    if (rows[0].count === 0 && fs.existsSync(DATA_FILE)) {
       const raw = fs.readFileSync(DATA_FILE, 'utf8');
       const data = JSON.parse(raw);
       if (data.products && data.products.length > 0) {
-        await ProductModel.insertMany(data.products);
-        console.log(`Seeded ${data.products.length} products into MongoDB!`);
+        for (const p of data.products) {
+          await mysqlPool.query(
+            `INSERT INTO products (id, name, category, subtitle, price, originalPrice, rating, reviewsCount, image, gallery, tags, materials, description, dimensions, inStock, featured, badge)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              p.id, p.name, p.category, p.subtitle || '', p.price || 0, p.originalPrice || null,
+              p.rating || 4.9, p.reviewsCount || 12, p.image, JSON.stringify(p.gallery || []),
+              JSON.stringify(p.tags || []), JSON.stringify(p.materials || []), p.description || '',
+              p.dimensions || 'Standard Dimensions', p.inStock ? 1 : 0, p.featured ? 1 : 0, p.badge || ''
+            ]
+          );
+        }
+        console.log(`Seeded ${data.products.length} products into MySQL!`);
       }
 
-      const settingCount = await SettingModel.countDocuments();
-      if (settingCount === 0 && data.settings) {
-        await SettingModel.create(data.settings);
-        console.log('Seeded website settings into MongoDB!');
+      const [settingRows] = await mysqlPool.query('SELECT COUNT(*) as count FROM settings');
+      if (settingRows[0].count === 0 && data.settings) {
+        const s = data.settings;
+        await mysqlPool.query(
+          `INSERT INTO settings (sloganEn, sloganAm, phone, email, telegram, address, aboutStory, heroTitle, heroSubtitle, whyChooseTitle, whyChooseSubtitle, catalogTitle, catalogSubtitle, portfolioTitle, processTitle, leadershipTitle, trustTitle, faqTitle, newsTitle, contactTitle)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            s.sloganEn || '', s.sloganAm || '', s.phone || '', s.email || '', s.telegram || '',
+            s.address || '', s.aboutStory || '', s.heroTitle || '', s.heroSubtitle || '',
+            s.whyChooseTitle || '', s.whyChooseSubtitle || '', s.catalogTitle || '',
+            s.catalogSubtitle || '', s.portfolioTitle || '', s.processTitle || '',
+            s.leadershipTitle || '', s.trustTitle || '', s.faqTitle || '', s.newsTitle || '', s.contactTitle || ''
+          ]
+        );
+        console.log('Seeded settings into MySQL!');
       }
-    } else {
-      console.log(`MongoDB already contains ${productCount} products. Skipping re-seed.`);
     }
   } catch (err) {
-    console.error('Error seeding MongoDB database:', err.message);
+    console.warn(`cPanel MySQL Connection Note: ${err.message}. Operating in JSON fallback mode.`);
+    isMysqlConnected = false;
   }
+}
+
+// Initialize MySQL Connection
+initMySQL();
+
+// --- MONGOOSE SETUP (OPTIONAL SECONDARY) ---
+if (process.env.MONGODB_URI) {
+  mongoose.connect(process.env.MONGODB_URI)
+    .then(() => {
+      isMongoConnected = true;
+      console.log('Connected to MongoDB successfully.');
+    })
+    .catch((err) => {
+      console.warn(`MongoDB Note: ${err.message}`);
+    });
 }
 
 // Fallback JSON helpers
@@ -130,6 +190,21 @@ function readJsonData() {
 }
 function writeJsonData(data) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf8');
+}
+
+// Format MySQL product row to match API interface
+function formatProductRow(row) {
+  return {
+    ...row,
+    price: Number(row.price || 0),
+    rating: Number(row.rating || 4.9),
+    reviewsCount: Number(row.reviewsCount || 12),
+    inStock: Boolean(row.inStock),
+    featured: Boolean(row.featured),
+    gallery: typeof row.gallery === 'string' ? JSON.parse(row.gallery || '[]') : (row.gallery || []),
+    tags: typeof row.tags === 'string' ? JSON.parse(row.tags || '[]') : (row.tags || []),
+    materials: typeof row.materials === 'string' ? JSON.parse(row.materials || '[]') : (row.materials || [])
+  };
 }
 
 // --- REST API ENDPOINTS ---
@@ -146,9 +221,9 @@ app.post(['/api/admin/login', '/api/auth/login'], (req, res) => {
 // GET all products
 app.get('/api/products', async (req, res) => {
   try {
-    if (isMongoConnected) {
-      const products = await ProductModel.find().sort({ createdAt: -1 });
-      return res.json(products);
+    if (isMysqlConnected) {
+      const [rows] = await mysqlPool.query('SELECT * FROM products ORDER BY createdAt DESC');
+      return res.json(rows.map(formatProductRow));
     } else {
       const data = readJsonData();
       return res.json(data.products || []);
@@ -167,7 +242,7 @@ app.post('/api/products', async (req, res) => {
     category: req.body.category || 'Standard Office Tables',
     subtitle: req.body.subtitle || '',
     price: req.body.price || 0,
-    originalPrice: req.body.originalPrice,
+    originalPrice: req.body.originalPrice || null,
     rating: req.body.rating || 4.9,
     reviewsCount: req.body.reviewsCount || 12,
     image: req.body.image || '/images/mesterimage/photo_11_2026-08-25_17-40-51.jpg',
@@ -186,12 +261,20 @@ app.post('/api/products', async (req, res) => {
     fileData.products.unshift(newProductData);
     writeJsonData(fileData);
 
-    if (isMongoConnected) {
-      const created = await ProductModel.create(newProductData);
-      return res.status(201).json({ success: true, product: created });
-    } else {
-      return res.status(201).json({ success: true, product: newProductData });
+    if (isMysqlConnected) {
+      await mysqlPool.query(
+        `INSERT INTO products (id, name, category, subtitle, price, originalPrice, rating, reviewsCount, image, gallery, tags, materials, description, dimensions, inStock, featured, badge)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          newProductData.id, newProductData.name, newProductData.category, newProductData.subtitle,
+          newProductData.price, newProductData.originalPrice, newProductData.rating, newProductData.reviewsCount,
+          newProductData.image, JSON.stringify(newProductData.gallery), JSON.stringify(newProductData.tags),
+          JSON.stringify(newProductData.materials), newProductData.description, newProductData.dimensions,
+          newProductData.inStock ? 1 : 0, newProductData.featured ? 1 : 0, newProductData.badge
+        ]
+      );
     }
+    return res.status(201).json({ success: true, product: newProductData });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -209,18 +292,28 @@ app.put('/api/products/:id', async (req, res) => {
       writeJsonData(fileData);
     }
 
-    if (isMongoConnected) {
-      const updated = await ProductModel.findOneAndUpdate(
-        { id: productId },
-        { $set: req.body },
-        { new: true }
-      );
-      if (!updated) return res.status(404).json({ success: false, message: 'Product not found in database' });
-      return res.json({ success: true, product: updated });
-    } else {
-      if (idx === -1) return res.status(404).json({ success: false, message: 'Product not found' });
-      return res.json({ success: true, product: fileData.products[idx] });
+    if (isMysqlConnected) {
+      const updates = [];
+      const values = [];
+      for (const [key, val] of Object.entries(req.body)) {
+        if (key === 'id') continue;
+        if (Array.isArray(val)) {
+          updates.push(`${key} = ?`);
+          values.push(JSON.stringify(val));
+        } else if (typeof val === 'boolean') {
+          updates.push(`${key} = ?`);
+          values.push(val ? 1 : 0);
+        } else {
+          updates.push(`${key} = ?`);
+          values.push(val);
+        }
+      }
+      if (updates.length > 0) {
+        values.push(productId);
+        await mysqlPool.query(`UPDATE products SET ${updates.join(', ')} WHERE id = ?`, values);
+      }
     }
+    return res.json({ success: true, message: 'Product updated successfully' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -235,13 +328,10 @@ app.delete('/api/products/:id', async (req, res) => {
     fileData.products = fileData.products.filter(p => p.id !== productId);
     writeJsonData(fileData);
 
-    if (isMongoConnected) {
-      const deleted = await ProductModel.findOneAndDelete({ id: productId });
-      if (!deleted) return res.status(404).json({ success: false, message: 'Product not found' });
-      return res.json({ success: true, message: 'Product deleted successfully' });
-    } else {
-      return res.json({ success: true, message: 'Product deleted successfully' });
+    if (isMysqlConnected) {
+      await mysqlPool.query('DELETE FROM products WHERE id = ?', [productId]);
     }
+    return res.json({ success: true, message: 'Product deleted successfully' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -250,13 +340,12 @@ app.delete('/api/products/:id', async (req, res) => {
 // GET website settings
 app.get('/api/settings', async (req, res) => {
   try {
-    if (isMongoConnected) {
-      const settings = await SettingModel.findOne();
-      return res.json(settings || {});
-    } else {
-      const data = readJsonData();
-      return res.json(data.settings || {});
+    if (isMysqlConnected) {
+      const [rows] = await mysqlPool.query('SELECT * FROM settings ORDER BY id DESC LIMIT 1');
+      if (rows.length > 0) return res.json(rows[0]);
     }
+    const data = readJsonData();
+    return res.json(data.settings || {});
   } catch (err) {
     const data = readJsonData();
     res.json(data.settings || {});
@@ -266,19 +355,31 @@ app.get('/api/settings', async (req, res) => {
 // PUT update website settings
 app.put('/api/settings', async (req, res) => {
   try {
-    if (isMongoConnected) {
-      const updated = await SettingModel.findOneAndUpdate(
-        {},
-        { $set: req.body },
-        { new: true, upsert: true }
-      );
-      return res.json({ success: true, settings: updated });
-    } else {
-      const data = readJsonData();
-      data.settings = { ...data.settings, ...req.body };
-      writeJsonData(data);
-      return res.json({ success: true, settings: data.settings });
+    const data = readJsonData();
+    data.settings = { ...data.settings, ...req.body };
+    writeJsonData(data);
+
+    if (isMysqlConnected) {
+      const [rows] = await mysqlPool.query('SELECT id FROM settings ORDER BY id DESC LIMIT 1');
+      if (rows.length > 0) {
+        const updates = [];
+        const values = [];
+        for (const [key, val] of Object.entries(req.body)) {
+          updates.push(`${key} = ?`);
+          values.push(val);
+        }
+        if (updates.length > 0) {
+          values.push(rows[0].id);
+          await mysqlPool.query(`UPDATE settings SET ${updates.join(', ')} WHERE id = ?`, values);
+        }
+      } else {
+        const keys = Object.keys(req.body);
+        const placeholders = keys.map(() => '?').join(', ');
+        const values = Object.values(req.body);
+        await mysqlPool.query(`INSERT INTO settings (${keys.join(', ')}) VALUES (${placeholders})`, values);
+      }
     }
+    return res.json({ success: true, settings: data.settings });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -294,5 +395,5 @@ app.post('/api/upload', upload.single('image'), (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Master Furniture MongoDB Backend API running on http://localhost:${PORT}`);
+  console.log(`Master Furniture cPanel MySQL Backend API running on http://localhost:${PORT}`);
 });
