@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Sparkles, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
+import { ArrowRight, Sparkles, ChevronLeft, ChevronRight, Eye, ShieldCheck } from 'lucide-react';
 import { PRODUCTS } from '@/data/products';
 import { Product } from '@/types';
 
@@ -50,8 +50,8 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
   const featuredProduct = itemsList.find((p) => p.id === activeItem.productId) || itemsList[0];
 
   return (
-    <section className="relative min-h-[85vh] sm:min-h-[88vh] flex items-center justify-center overflow-hidden py-12 sm:py-16">
-      {/* Background Image Carousel Layer */}
+    <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden py-8 sm:py-16">
+      {/* Dynamic Background Image Layer with Adaptive Gradient */}
       <div className="absolute inset-0 z-0">
         {heroItems.map((item, idx) => (
           <div
@@ -65,28 +65,31 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
               alt={item.title}
               className="w-full h-full object-cover"
             />
-            {/* Gradient Mask Overlay to ensure text readability */}
-            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/40 backdrop-blur-[2px]" />
+            {/* Soft gradient mask ensuring text readbility on mobile & desktop */}
+            <div className="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-white via-white/90 sm:via-white/90 to-white/50 backdrop-blur-[1.5px]" />
           </div>
         ))}
       </div>
 
       {/* Hero Main Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 sm:py-12">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-4 sm:py-12">
+        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+          
           {/* Left Column: Text & CTA */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 bg-gray-100/90 backdrop-blur-md border border-gray-300 px-3.5 py-1.5 rounded-full text-gray-900 text-xs font-semibold tracking-wider uppercase shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-gray-900" />
-              <span>MASTER FURNITURE — ማስተር ፉርኒቸር</span>
+          <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-white/90 backdrop-blur-md border border-gray-300 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-gray-900 text-[10px] sm:text-xs font-bold tracking-wider uppercase shadow-sm">
+              <Sparkles className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-gray-900 shrink-0" />
+              <span className="truncate">MASTER FURNITURE — ማስተር ፉርኒቸር</span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-gray-900 leading-[1.15]">
+            <h1 className="font-serif text-2xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-gray-900 leading-[1.15]">
               WE PRIORITIZE <br />
-              <span className="text-gray-900 underline decoration-gray-400 underline-offset-8">YOUR COMFORT !</span>
+              <span className="text-gray-900 underline decoration-gray-400 underline-offset-4 sm:underline-offset-8">
+                YOUR COMFORT !
+              </span>
             </h1>
 
-            <p className="text-gray-800 text-base sm:text-2xl font-serif tracking-wide font-bold">
+            <p className="text-gray-900 text-sm sm:text-2xl font-serif tracking-wide font-bold">
               ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !
             </p>
 
@@ -94,11 +97,54 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
               We design and craft high quality furniture that brings elegance, comfort and style to your home and office. Custom made in Addis Ababa with free delivery.
             </p>
 
+            {/* Mobile Featured Image Slider Card */}
+            <div className="block lg:hidden my-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-gray-300 shadow-xl">
+              <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden mb-3 border border-gray-200">
+                <img
+                  src={heroItems[currentSlide].image}
+                  alt={heroItems[currentSlide].title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute top-2 left-2 bg-black/90 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full">
+                  Featured Piece
+                </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-serif text-xs font-bold text-gray-900 line-clamp-1">
+                    {heroItems[currentSlide].title}
+                  </h3>
+                  <span className="font-serif text-sm font-bold text-gray-900">
+                    ETB {featuredProduct.price.toLocaleString()}
+                  </span>
+                </div>
+                <button
+                  onClick={() => onQuickView(featuredProduct)}
+                  className="bg-black text-white hover:bg-gray-800 text-[11px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1 active:scale-95 shadow-sm"
+                >
+                  <Eye className="w-3 h-3" />
+                  <span>View Specs</span>
+                </button>
+              </div>
+              {/* Slider Dots for Mobile */}
+              <div className="flex items-center justify-center gap-1.5 mt-3 pt-2 border-t border-gray-200">
+                {heroItems.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrentSlide(i)}
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === currentSlide ? 'w-6 bg-black' : 'w-1.5 bg-gray-300'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
             {/* Touch-Friendly Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2 w-full">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 pt-1 w-full">
               <button
                 onClick={onExploreClick}
-                className="bg-black text-white font-bold text-sm sm:text-base px-8 py-4 rounded-full flex items-center justify-center gap-3 hover:bg-gray-800 active:scale-95 transition-all shadow-lg w-full sm:w-auto"
+                className="bg-black text-white font-bold text-xs sm:text-base px-6 py-3.5 sm:px-8 sm:py-4 rounded-full flex items-center justify-center gap-2.5 hover:bg-gray-800 active:scale-95 transition-all shadow-lg w-full sm:w-auto"
               >
                 <span>Explore Products</span>
                 <ArrowRight className="w-4 h-4" />
@@ -108,31 +154,31 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
                 href="https://wa.me/251911069599"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-2 border-gray-900 text-gray-900 bg-white/90 backdrop-blur-md hover:bg-black hover:text-white font-bold text-sm sm:text-base px-7 py-4 rounded-full flex items-center justify-center gap-2.5 transition-all active:scale-95 shadow-md w-full sm:w-auto"
+                className="border-2 border-gray-900 text-gray-900 bg-white/90 backdrop-blur-md hover:bg-black hover:text-white font-bold text-xs sm:text-base px-6 py-3.5 sm:px-7 sm:py-4 rounded-full flex items-center justify-center gap-2 transition-all active:scale-95 shadow-md w-full sm:w-auto"
               >
                 <Sparkles className="w-4 h-4 text-gray-900" />
                 <span>Order on WhatsApp</span>
               </a>
             </div>
 
-            {/* Heritage Stats Row */}
-            <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-gray-300/80 max-w-xl">
+            {/* Heritage Stats Row - Mobile Responsive Grid */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-6 pt-4 sm:pt-8 border-t border-gray-300/80 max-w-xl text-center sm:text-left">
               <div>
-                <span className="block font-serif text-2xl sm:text-3xl font-bold text-gray-900">30+</span>
-                <span className="text-[11px] sm:text-xs text-gray-600 font-semibold">Years Craftsmanship</span>
+                <span className="block font-serif text-xl sm:text-3xl font-bold text-gray-900">30+</span>
+                <span className="text-[10px] sm:text-xs text-gray-600 font-semibold block leading-tight">Years Craftsmanship</span>
               </div>
               <div>
-                <span className="block font-serif text-2xl sm:text-3xl font-bold text-gray-900">15,000+</span>
-                <span className="text-[11px] sm:text-xs text-gray-600 font-semibold">Bespoke Residences</span>
+                <span className="block font-serif text-xl sm:text-3xl font-bold text-gray-900">15,000+</span>
+                <span className="text-[10px] sm:text-xs text-gray-600 font-semibold block leading-tight">Bespoke Offices</span>
               </div>
               <div>
-                <span className="block font-serif text-2xl sm:text-3xl font-bold text-gray-900">100%</span>
-                <span className="text-[11px] sm:text-xs text-gray-600 font-semibold">Lifetime Warranty</span>
+                <span className="block font-serif text-xl sm:text-3xl font-bold text-gray-900">100%</span>
+                <span className="text-[10px] sm:text-xs text-gray-600 font-semibold block leading-tight">Lifetime Warranty</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Floating Product Card Preview */}
+          {/* Right Column: Floating Product Card Preview (Desktop View) */}
           <div className="lg:col-span-5 hidden lg:block">
             <div className="bg-white/95 backdrop-blur-md p-6 rounded-3xl border border-gray-300 shadow-2xl relative group">
               <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden mb-4 border border-gray-200">
@@ -200,6 +246,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
