@@ -16,6 +16,7 @@ import {
   Lock,
   ArrowLeft,
   Layers,
+  FileText,
 } from 'lucide-react';
 import { Product } from '@/types';
 import { CATEGORIES } from '@/data/products';
@@ -35,7 +36,7 @@ export default function AdminPage() {
 
   const [notification, setNotification] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
 
-  // Settings form
+  // Dynamic Settings Form for ALL Sections
   const [settingsForm, setSettingsForm] = useState({
     sloganEn: 'WE PRIORITIZE YOUR COMFORT !',
     sloganAm: 'ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !',
@@ -43,6 +44,21 @@ export default function AdminPage() {
     email: 'info@masterfurniture.com',
     telegram: '@masterfurniture',
     aboutStory: 'High quality custom furniture for home and office. Built in Addis Ababa with free delivery.',
+    
+    // Dynamic Section Titles
+    heroTitle: 'WE PRIORITIZE YOUR COMFORT !',
+    heroSubtitle: 'ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !',
+    whyChooseTitle: 'Why Choose Master Furniture?',
+    whyChooseSubtitle: 'Durable, expert craftsmanship, customer focused, and free delivery.',
+    catalogTitle: 'Furniture Catalog & Partitions',
+    catalogSubtitle: 'Explore custom office & home furniture partitions.',
+    portfolioTitle: 'Featured Portfolio & Client Projects',
+    processTitle: 'From Raw Timber to Executive Masterpiece',
+    leadershipTitle: 'Meet Our Atelier Leadership',
+    trustTitle: 'Trusted by Leaders Across Ethiopia',
+    faqTitle: 'Client Inquiries & Answers',
+    newsTitle: 'Latest News & Architectural Trends',
+    contactTitle: "Let's Talk Furniture",
   });
 
   // Product form
@@ -126,7 +142,7 @@ export default function AdminPage() {
       const res = await fetch(`${API_URL}/settings`);
       const data = await res.json();
       if (data && data.sloganEn) {
-        setSettingsForm(data);
+        setSettingsForm((prev) => ({ ...prev, ...data }));
       }
     } catch (err) {
       // Ignore fallback
@@ -229,7 +245,7 @@ export default function AdminPage() {
       });
 
       if (res.ok) {
-        showToast('Website slogans and branding updated!');
+        showToast('Website slogans and section titles updated live!');
       } else {
         showToast('Failed to update settings', 'error');
       }
@@ -374,8 +390,8 @@ export default function AdminPage() {
               onClick={() => setActiveTab('settings')}
               className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all border shrink-0 ${activeTab === 'settings' ? 'bg-black text-white border-black shadow-md' : 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200'}`}
             >
-              <Settings className="w-4 h-4" />
-              <span>Website Content</span>
+              <FileText className="w-4 h-4" />
+              <span>Website Content & Headings</span>
             </button>
           </div>
 
@@ -423,7 +439,7 @@ export default function AdminPage() {
               <span className="text-xs text-gray-500 font-mono font-bold text-right sm:text-left">Total Items: {filteredAdminProducts.length}</span>
             </div>
 
-            {/* Desktop View Table (hidden on mobile) */}
+            {/* Desktop View Table */}
             <div className="hidden md:block bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
@@ -495,7 +511,7 @@ export default function AdminPage() {
               </div>
             </div>
 
-            {/* Mobile View Product Cards Grid (visible only on mobile/tablet) */}
+            {/* Mobile View Product Cards Grid */}
             <div className="block md:hidden space-y-3">
               {filteredAdminProducts.length === 0 ? (
                 <div className="p-8 text-center bg-white rounded-2xl border border-gray-200 text-xs text-gray-500">
@@ -546,112 +562,250 @@ export default function AdminPage() {
                 ))
               )}
             </div>
-
           </div>
         )}
 
-        {/* WEBSITE COPY & SLOGANS TAB */}
+        {/* WEBSITE COPY & ALL SECTION HEADINGS TAB */}
         {activeTab === 'settings' && (
-          <div className="bg-white rounded-3xl border border-gray-200 p-5 sm:p-8 space-y-6 max-w-3xl shadow-sm text-left">
-            <div className="space-y-1">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-gray-900">Website Content & Slogans</h2>
-              <p className="text-xs text-gray-500">Update bilingual brand slogans, phone numbers, and company info.</p>
+          <div className="bg-white rounded-3xl border border-gray-200 p-5 sm:p-8 space-y-8 max-w-4xl shadow-sm text-left">
+            <div className="space-y-1 border-b border-gray-200 pb-4">
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-gray-900">Website Content & Section Titles</h2>
+              <p className="text-xs text-gray-500">Edit all section titles, subtitles, slogans, and contact details displayed on the live website.</p>
             </div>
 
-            <form onSubmit={handleSaveSettings} className="space-y-4 sm:space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-xs font-semibold text-gray-700 block mb-1.5 uppercase tracking-wider">
-                    English Slogan
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={settingsForm.sloganEn}
-                    onChange={(e) => setSettingsForm({ ...settingsForm, sloganEn: e.target.value })}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
-                  />
-                </div>
+            <form onSubmit={handleSaveSettings} className="space-y-8">
 
+              {/* 1. Hero & Branding Slogans */}
+              <div className="space-y-4">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-gray-800 bg-gray-100 p-2.5 rounded-xl border border-gray-200">
+                  1. Hero Section & Main Slogans
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Hero English Title / Slogan
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.heroTitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, heroTitle: e.target.value, sloganEn: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Hero Amharic Subtitle (አማርኛ)
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.heroSubtitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, heroSubtitle: e.target.value, sloganAm: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* 2. About Us Section */}
+              <div className="space-y-4">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-gray-800 bg-gray-100 p-2.5 rounded-xl border border-gray-200">
+                  2. About Us Section
+                </h3>
                 <div>
-                  <label className="text-xs font-semibold text-gray-700 block mb-1.5 uppercase tracking-wider">
-                    Amharic Slogan (አማርኛ)
+                  <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                    Company Short Story & Craftsmanship Statement
                   </label>
-                  <input
-                    type="text"
-                    required
-                    value={settingsForm.sloganAm}
-                    onChange={(e) => setSettingsForm({ ...settingsForm, sloganAm: e.target.value })}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                  <textarea
+                    rows={3}
+                    value={settingsForm.aboutStory}
+                    onChange={(e) => setSettingsForm({ ...settingsForm, aboutStory: e.target.value })}
+                    className="w-full bg-white border border-gray-300 rounded-xl p-3 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black leading-relaxed"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="text-xs font-semibold text-gray-700 block mb-1.5 uppercase tracking-wider">
-                    Phone Number
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={settingsForm.phone}
-                    onChange={(e) => setSettingsForm({ ...settingsForm, phone: e.target.value })}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs font-semibold text-gray-700 block mb-1.5 uppercase tracking-wider">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={settingsForm.email}
-                    onChange={(e) => setSettingsForm({ ...settingsForm, email: e.target.value })}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs font-semibold text-gray-700 block mb-1.5 uppercase tracking-wider">
-                    Telegram Handle
-                  </label>
-                  <input
-                    type="text"
-                    value={settingsForm.telegram}
-                    onChange={(e) => setSettingsForm({ ...settingsForm, telegram: e.target.value })}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
-                  />
+              {/* 3. Why Choose Master Furniture */}
+              <div className="space-y-4">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-gray-800 bg-gray-100 p-2.5 rounded-xl border border-gray-200">
+                  3. Why Choose Section
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Why Choose Title
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.whyChooseTitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, whyChooseTitle: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Why Choose Subtitle
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.whyChooseSubtitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, whyChooseSubtitle: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <label className="text-xs font-semibold text-gray-700 block mb-1.5 uppercase tracking-wider">
-                  Company About Us Story
-                </label>
-                <textarea
-                  rows={3}
-                  value={settingsForm.aboutStory}
-                  onChange={(e) => setSettingsForm({ ...settingsForm, aboutStory: e.target.value })}
-                  className="w-full bg-white border border-gray-300 rounded-xl p-3 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black leading-relaxed"
-                />
+              {/* 4. Catalog & Partitions & Portfolio */}
+              <div className="space-y-4">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-gray-800 bg-gray-100 p-2.5 rounded-xl border border-gray-200">
+                  4. Furniture Catalog & Portfolio Sections
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Furniture Catalog & Partition Title
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.catalogTitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, catalogTitle: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Featured Portfolio & Client Projects Title
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.portfolioTitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, portfolioTitle: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                </div>
               </div>
 
-              <button
-                type="submit"
-                className="bg-black text-white hover:bg-gray-800 font-semibold px-6 py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 w-full sm:w-auto"
-              >
-                <Save className="w-4 h-4" />
-                <span>Save Live Changes</span>
-              </button>
+              {/* 5. Process & Leadership */}
+              <div className="space-y-4">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-gray-800 bg-gray-100 p-2.5 rounded-xl border border-gray-200">
+                  5. Manufacturing Process & Leadership
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Timber to Executive Masterpiece Title
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.processTitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, processTitle: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Meet Our Atelier Leadership Title
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.leadershipTitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, leadershipTitle: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* 6. Trust, FAQ & News */}
+              <div className="space-y-4">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-gray-800 bg-gray-100 p-2.5 rounded-xl border border-gray-200">
+                  6. Trust, Inquiries & Architectural Trends
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Trusted by Leaders Title
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.trustTitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, trustTitle: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Client Inquiries & Answers Title
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.faqTitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, faqTitle: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Latest News & Trends Title
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.newsTitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, newsTitle: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* 7. Contact & Support Info */}
+              <div className="space-y-4">
+                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-gray-800 bg-gray-100 p-2.5 rounded-xl border border-gray-200">
+                  7. Contact Section & Direct Details
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Contact Section Title (Let's Talk Furniture)
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.contactTitle}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, contactTitle: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700 block mb-1 uppercase tracking-wider">
+                      Phone Number
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsForm.phone}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, phone: e.target.value })}
+                      className="w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-black"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-gray-200">
+                <button
+                  type="submit"
+                  className="bg-black text-white hover:bg-gray-800 font-semibold px-8 py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 w-full sm:w-auto"
+                >
+                  <Save className="w-4 h-4" />
+                  <span>Save & Publish All Live Section Titles</span>
+                </button>
+              </div>
             </form>
           </div>
         )}
       </main>
 
-      {/* EDIT / CREATE PRODUCT MODAL (100% Mobile Responsive) */}
+      {/* EDIT / CREATE PRODUCT MODAL */}
       {editingProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md animate-in fade-in">
           <div className="relative w-full max-w-2xl bg-white border border-gray-200 rounded-3xl p-5 sm:p-8 space-y-5 text-left max-h-[92vh] overflow-y-auto shadow-2xl">

@@ -62,7 +62,22 @@ const SettingSchema = new mongoose.Schema({
   email: { type: String, default: 'info@masterfurniture.com' },
   telegram: { type: String, default: '@masterfurniture' },
   address: { type: String, default: 'Addis Ababa, Ethiopia' },
-  aboutStory: { type: String, default: 'High quality custom furniture for home and office. Built in Addis Ababa with free delivery.' }
+  aboutStory: { type: String, default: 'High quality custom furniture for home and office. Built in Addis Ababa with free delivery.' },
+  
+  // Dynamic Section Titles
+  heroTitle: { type: String, default: 'WE PRIORITIZE YOUR COMFORT !' },
+  heroSubtitle: { type: String, default: 'ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !' },
+  whyChooseTitle: { type: String, default: 'Why Choose Master Furniture?' },
+  whyChooseSubtitle: { type: String, default: 'Durable, expert craftsmanship, customer focused, and free delivery.' },
+  catalogTitle: { type: String, default: 'Furniture Catalog & Partitions' },
+  catalogSubtitle: { type: String, default: 'Explore custom office & home furniture partitions.' },
+  portfolioTitle: { type: String, default: 'Featured Portfolio & Client Projects' },
+  processTitle: { type: String, default: 'From Raw Timber to Executive Masterpiece' },
+  leadershipTitle: { type: String, default: 'Meet Our Atelier Leadership' },
+  trustTitle: { type: String, default: 'Trusted by Leaders Across Ethiopia' },
+  faqTitle: { type: String, default: 'Client Inquiries & Answers' },
+  newsTitle: { type: String, default: 'Latest News & Architectural Trends' },
+  contactTitle: { type: String, default: "Let's Talk Furniture" }
 }, { timestamps: true });
 
 const ProductModel = mongoose.model('Product', ProductSchema);
@@ -119,7 +134,7 @@ function writeJsonData(data) {
 
 // --- REST API ENDPOINTS ---
 
-// Admin Login (supports both /api/admin/login and /api/auth/login)
+// Admin Login
 app.post(['/api/admin/login', '/api/auth/login'], (req, res) => {
   const { username, password } = req.body;
   if (username === 'admin' && (password === 'admin123' || password === 'masterfurniture2026')) {
@@ -128,7 +143,7 @@ app.post(['/api/admin/login', '/api/auth/login'], (req, res) => {
   return res.status(401).json({ success: false, error: 'Invalid admin username or password', message: 'Invalid admin username or password' });
 });
 
-// GET all products (MongoDB + Fallback)
+// GET all products
 app.get('/api/products', async (req, res) => {
   try {
     if (isMongoConnected) {
@@ -144,7 +159,7 @@ app.get('/api/products', async (req, res) => {
   }
 });
 
-// POST new product (MongoDB + Fallback JSON sync)
+// POST new product
 app.post('/api/products', async (req, res) => {
   const newProductData = {
     id: 'mf-' + Date.now(),
@@ -182,7 +197,7 @@ app.post('/api/products', async (req, res) => {
   }
 });
 
-// PUT update product (MongoDB + Fallback JSON sync)
+// PUT update product
 app.put('/api/products/:id', async (req, res) => {
   const productId = req.params.id;
 
@@ -211,7 +226,7 @@ app.put('/api/products/:id', async (req, res) => {
   }
 });
 
-// DELETE product (MongoDB + Fallback JSON sync)
+// DELETE product
 app.delete('/api/products/:id', async (req, res) => {
   const productId = req.params.id;
 
@@ -232,7 +247,7 @@ app.delete('/api/products/:id', async (req, res) => {
   }
 });
 
-// GET website settings (MongoDB + Fallback)
+// GET website settings
 app.get('/api/settings', async (req, res) => {
   try {
     if (isMongoConnected) {
@@ -248,7 +263,7 @@ app.get('/api/settings', async (req, res) => {
   }
 });
 
-// PUT update website settings (MongoDB + Fallback)
+// PUT update website settings
 app.put('/api/settings', async (req, res) => {
   try {
     if (isMongoConnected) {
