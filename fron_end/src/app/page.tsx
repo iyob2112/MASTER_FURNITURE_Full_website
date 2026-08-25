@@ -26,7 +26,7 @@ export default function Home() {
   const [liveProducts, setLiveProducts] = useState<Product[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<Category>('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<'featured' | 'price-low' | 'price-high' | 'rating'>('featured');
+  const [sortBy, setSortBy] = useState<'featured' | 'rating' | 'name'>('featured');
 
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [showroomOpen, setShowroomOpen] = useState(false);
@@ -70,9 +70,8 @@ export default function Home() {
           (product.description && product.description.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesCategory && matchesSearch;
   }).sort((a, b) => {
-    if (sortBy === 'price-low') return a.price - b.price;
-    if (sortBy === 'price-high') return b.price - a.price;
     if (sortBy === 'rating') return (b.rating || 5) - (a.rating || 5);
+    if (sortBy === 'name') return a.name.localeCompare(b.name);
     return 0;
   });
 
@@ -100,26 +99,29 @@ export default function Home() {
         liveProducts={currentProducts}
       />
 
-      {/* About Us Company Section */}
+      {/* About Us Section */}
       <AboutUsSection />
 
-      {/* Main Furniture Catalog Section */}
-      <section id="catalog" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10 text-left">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-gray-200">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 bg-gray-100 border border-gray-300 px-3.5 py-1 rounded-full text-gray-900 text-xs font-semibold uppercase tracking-wider shadow-sm">
-              <Layers className="w-3.5 h-3.5 text-gray-900" />
-              <span>14 Executive Furniture Partitions</span>
+      {/* Why Choose Master Furniture Section */}
+      <CraftsmanshipSection />
+
+      {/* Furniture Catalog & Partitions Section */}
+      <section id="catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-left">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-gray-100 pb-6">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-100 text-gray-800 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+              <Layers className="w-3.5 h-3.5" />
+              <span>Full Portfolio Catalog</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight">
-              Furniture Catalog & <span className="text-gray-900 underline decoration-gray-400">Partitions</span>
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+              Furniture Catalog & Partitions
             </h2>
-            <p className="text-xs sm:text-sm text-gray-600 font-light max-w-xl">
-              Explore 14 furniture partitions crafted for corporate headquarters and residences.
+            <p className="text-gray-500 text-xs sm:text-sm mt-1">
+              Explore 14 specialized furniture partitions crafted in Addis Ababa.
             </p>
           </div>
 
-          {/* Search & Sorting Controls */}
+          {/* Search & Sort controls */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="relative">
               <input
@@ -140,9 +142,8 @@ export default function Home() {
                 className="bg-white border border-gray-300 rounded-full px-4 py-2.5 text-xs font-semibold text-gray-900 focus:outline-none focus:border-black shadow-sm"
               >
                 <option value="featured">Featured Collection</option>
-                <option value="price-low">Price (ETB): Low to High</option>
-                <option value="price-high">Price (ETB): High to Low</option>
                 <option value="rating">Highest Rated</option>
+                <option value="name">Alphabetical (A - Z)</option>
               </select>
             </div>
           </div>
