@@ -23,12 +23,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <div className="group bg-white rounded-2xl overflow-hidden border border-gray-200 hover:border-gray-400 transition-all duration-300 flex flex-col justify-between text-left shadow-sm hover:shadow-xl">
       <div>
-        {/* Product Image Container — Full Image view without cropping */}
-        <div className="relative aspect-[4/3] bg-gray-50 overflow-hidden cursor-pointer flex items-center justify-center p-3" onClick={() => onQuickView(product)}>
+        {/* Product Image Container — Edge-to-edge full image display without internal gaps */}
+        <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden cursor-pointer" onClick={() => onQuickView(product)}>
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
 
           {/* Badges */}
@@ -100,7 +100,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
       </div>
 
-      {/* Card Footer — Inquiry Spec Sheet Button without Price */}
+      {/* Card Footer — Spec Sheet Button without Price */}
       <div className="p-4 sm:p-5 pt-0 mt-auto flex items-center justify-between border-t border-gray-100 pt-4">
         <div className="flex items-center gap-1 text-xs text-gray-500 font-mono">
           <Layers className="w-3.5 h-3.5 text-gray-800" />

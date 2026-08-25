@@ -87,7 +87,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
             <img
               src={item.image}
               alt={item.title}
-              className="w-full h-full object-contain p-8"
+              className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/50 backdrop-blur-[1px]" />
           </div>
@@ -119,18 +119,18 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
               High quality custom furniture for home and office. Crafted in Addis Ababa with free delivery.
             </p>
 
-            {/* Mobile Touch-Swipeable Showcase Box */}
+            {/* Mobile Touch-Swipeable Showcase Box — No internal padding gap */}
             <div
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
-              className="block lg:hidden my-4 bg-white p-4 rounded-3xl border border-gray-200 shadow-xl relative select-none"
+              className="block lg:hidden my-4 bg-white p-3.5 rounded-3xl border border-gray-200 shadow-xl relative select-none"
             >
-              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-gray-50 flex items-center justify-center p-2 border border-gray-200">
+              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-gray-100 border border-gray-200">
                 <img
                   src={heroItems[currentSlide].image}
                   alt={heroItems[currentSlide].title}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-cover"
                 />
                 <div className="absolute top-2.5 left-2.5 bg-black/90 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm">
                   Swipe ← → Showcase
@@ -205,14 +205,14 @@ export const Hero: React.FC<HeroProps> = ({ onQuickView, onExploreClick, livePro
             </div>
           </div>
 
-          {/* Right Column: Floating Desktop Showcase Card */}
+          {/* Right Column: Floating Desktop Showcase Card — Full edge-to-edge image display */}
           <div className="lg:col-span-6 hidden lg:block">
             <div className="bg-white p-5 rounded-3xl border border-gray-200 shadow-xl relative group">
-              <div className="relative h-72 w-full rounded-2xl overflow-hidden mb-3 border border-gray-100 bg-gray-50 flex items-center justify-center p-3">
+              <div className="relative h-72 w-full rounded-2xl overflow-hidden mb-3 border border-gray-100 bg-gray-100">
                 <img
                   src={heroItems[currentSlide].image}
                   alt={heroItems[currentSlide].title}
-                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute top-3 left-3 bg-black/90 text-white text-[10px] font-bold px-3 py-1 rounded-full">
                   Featured Atelier Piece

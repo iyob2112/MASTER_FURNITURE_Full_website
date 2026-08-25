@@ -31,17 +31,17 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-gray-100 border border-gray-300 text-gray-700 hover:text-white hover:bg-black transition-all"
+          className="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-white/90 border border-gray-300 text-gray-700 hover:text-white hover:bg-black transition-all shadow-md"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Left Column - High Res Product Gallery Image (Full View) */}
-        <div className="md:w-1/2 relative bg-gray-50 p-6 flex items-center justify-center min-h-[280px] md:min-h-full">
+        {/* Left Column - High Res Product Gallery Image (Full Edge-to-Edge display) */}
+        <div className="md:w-1/2 relative bg-gray-100 min-h-[280px] md:min-h-full flex items-center justify-center overflow-hidden">
           <img
             src={selectedColor?.image || product.image}
             alt={product.name}
-            className="w-full h-full object-contain rounded-2xl border border-gray-200 shadow-sm"
+            className="w-full h-full object-cover"
           />
           <div className="absolute bottom-6 left-6 bg-white/95 border border-gray-300 px-3.5 py-1.5 rounded-full text-[11px] font-mono text-gray-800 backdrop-blur-md flex items-center gap-2 shadow-sm">
             <Building2 className="w-3.5 h-3.5 text-gray-900" />
