@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Search, Menu, X, ChevronDown, Sparkles, Building2, Phone, Award, Mail } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, Sparkles, Building2, Phone, Award, Mail, Send, MessageSquare } from 'lucide-react';
 import { CATEGORIES } from '@/data/products';
 import { Category } from '@/types';
 
@@ -41,39 +41,35 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-40 w-full transition-all duration-300">
       {/* Top Announcement Bar */}
-      <div className="bg-gray-900 border-b border-gray-800 py-2 px-4 text-[11px] text-gray-200 font-medium">
+      <div className="bg-gray-900 border-b border-gray-800 py-2 px-3 sm:px-4 text-[11px] text-gray-200 font-medium">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-            <span className="font-sans uppercase tracking-wider font-semibold">
-              WE PRIORITIZE YOUR COMFORT ! <span className="text-gray-400 font-normal">| ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !</span>
+          <div className="flex items-center gap-2 truncate">
+            <span className="w-2 h-2 rounded-full bg-white shrink-0 animate-pulse" />
+            <span className="font-sans uppercase tracking-wider font-semibold truncate text-[10px] sm:text-[11px]">
+              WE PRIORITIZE YOUR COMFORT ! <span className="text-gray-400 font-normal hidden sm:inline">| ለእርስዎ ምቾት ቅድሚያ እንሰጣለን !</span>
             </span>
           </div>
 
-          <div className="hidden md:flex items-center gap-6 text-[10px] uppercase tracking-widest text-gray-400">
-            <a href="mailto:info@masterfurniture.com" className="hover:text-white transition-colors flex items-center gap-1">
-              <Mail className="w-3 h-3 text-gray-300" />
-              <span>info@masterfurniture.com</span>
-            </a>
-            <a href="tel:0911069599" className="hover:text-white transition-colors flex items-center gap-1">
-              <Phone className="w-3 h-3 text-gray-300" />
+          <div className="flex items-center gap-4 text-[10px] uppercase tracking-widest text-gray-300 font-mono shrink-0">
+            <a href="tel:0911069599" className="hover:text-white transition-colors flex items-center gap-1 font-bold">
+              <Phone className="w-3 h-3 text-white" />
               <span>0911069599</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Clean Light Header */}
+      {/* Main Header */}
       <div
         className={`w-full transition-all duration-300 ${scrolled
-          ? 'bg-white/95 border-b border-gray-200 py-3 shadow-md backdrop-blur-xl'
-          : 'bg-white border-b border-gray-200 py-4'
+          ? 'bg-white/95 border-b border-gray-200 py-2.5 sm:py-3 shadow-md backdrop-blur-xl'
+          : 'bg-white border-b border-gray-200 py-3 sm:py-4'
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-white border border-gray-300 overflow-hidden flex items-center justify-center p-0.5 shadow-sm group-hover:border-black transition-colors">
+          <a href="#" className="flex items-center gap-2.5 sm:gap-3 group">
+            <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-xl bg-white border border-gray-300 overflow-hidden flex items-center justify-center p-0.5 shadow-sm group-hover:border-black transition-colors">
               <img
                 src="/images/mesterimage/logo.PNG"
                 alt="MASTER FURNITURE Logo"
@@ -81,16 +77,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </div>
             <div className="text-left">
-              <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.2em] text-gray-900 block leading-none">
+              <span className="font-serif text-base sm:text-xl font-bold tracking-[0.18em] text-gray-900 block leading-none">
                 MASTER<span className="text-black font-mono">.</span>
               </span>
-              <span className="text-[9px] font-mono tracking-[0.25em] text-gray-500 uppercase">
+              <span className="text-[8px] sm:text-[9px] font-mono tracking-[0.2em] text-gray-500 uppercase font-bold block mt-0.5">
                 EXECUTIVE FURNITURE
               </span>
             </div>
           </a>
 
-          {/* Desktop Navigation Topics */}
+          {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-wider text-gray-700">
             <a href="#" className="hover:text-black transition-colors">
               Home
@@ -165,11 +161,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Header Action Controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a
+              href="https://wa.me/251911069599"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-black text-white hover:bg-gray-800 text-[11px] font-bold px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
+            >
+              <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
+              <span>WhatsApp</span>
+            </a>
+
             {/* Mobile Menu Toggle button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2.5 rounded-xl bg-gray-100 border border-gray-300 text-gray-800 hover:bg-black hover:text-white transition-all active:scale-95"
+              className="lg:hidden p-2 rounded-xl bg-gray-100 border border-gray-300 text-gray-800 hover:bg-black hover:text-white transition-all active:scale-95"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -179,9 +185,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-gray-200 p-6 space-y-5 animate-in slide-in-from-top text-left max-h-[85vh] overflow-y-auto shadow-xl">
-            <nav className="flex flex-col space-y-3 text-sm font-semibold text-gray-800">
-              <a href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-black py-1">
+          <div className="lg:hidden bg-white border-b border-gray-200 p-5 space-y-4 animate-in slide-in-from-top text-left max-h-[80vh] overflow-y-auto shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-gray-200">
+              <span className="font-serif text-sm font-bold text-gray-900">Navigation Menu</span>
+              <span className="text-[10px] font-mono text-gray-500 font-bold">14 CATEGORIES</span>
+            </div>
+
+            <nav className="flex flex-col space-y-2.5 text-xs font-semibold text-gray-800">
+              <a href="#" onClick={() => setMobileMenuOpen(false)} className="hover:text-black py-1.5 font-bold text-sm">
                 Home
               </a>
               <a
@@ -190,17 +201,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setMobileMenuOpen(false);
                   handleAllProductsClick(e);
                 }}
-                className="text-black font-bold py-1"
+                className="text-black font-bold py-1.5 text-sm"
               >
                 All Products & Partitions
               </a>
 
               {/* Mobile Category Partitions List */}
               <div className="pt-2 border-t border-gray-200 space-y-2">
-                <span className="text-xs uppercase tracking-widest text-gray-500 font-mono block mb-1">
-                  Category Partitions
+                <span className="text-[10px] uppercase tracking-widest text-gray-500 font-mono font-bold block mb-1">
+                  14 Category Partitions
                 </span>
-                <div className="grid grid-cols-1 gap-1.5 pl-1">
+                <div className="grid grid-cols-1 gap-1.5">
                   {CATEGORIES.filter((c) => c.name !== 'All').map((cat, idx) => (
                     <button
                       key={cat.name}
@@ -210,27 +221,41 @@ export const Navbar: React.FC<NavbarProps> = ({
                         const el = document.getElementById('catalog');
                         if (el) el.scrollIntoView({ behavior: 'smooth' });
                       }}
-                      className="text-left text-xs text-gray-700 hover:text-black py-2.5 px-3 rounded-lg bg-gray-50 border border-gray-200 active:bg-black active:text-white flex items-center justify-between transition-all"
+                      className="text-left text-xs text-gray-800 hover:text-black py-2 px-3 rounded-xl bg-gray-50 border border-gray-200 active:bg-black active:text-white flex items-center justify-between transition-all"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono font-bold bg-black text-white px-1.5 py-0.5 rounded">0{idx + 1}</span>
-                        <span>{cat.name}</span>
+                        <span className="text-[10px] font-mono font-bold bg-black text-white px-1.5 py-0.5 rounded">
+                          {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+                        </span>
+                        <span className="font-medium">{cat.name}</span>
                       </div>
-                      <span className="font-mono text-[10px] text-gray-500">({cat.count})</span>
+                      <span className="font-mono text-[10px] text-gray-500 font-bold">({cat.count})</span>
                     </button>
                   ))}
                 </div>
               </div>
 
-              <a href="#about-us" onClick={() => setMobileMenuOpen(false)} className="hover:text-black py-1 pt-2 border-t border-gray-200">
+              <a href="#about-us" onClick={() => setMobileMenuOpen(false)} className="hover:text-black py-2 pt-3 border-t border-gray-200 text-sm font-bold">
                 About Us
               </a>
-              <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="hover:text-black py-1">
+              <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="hover:text-black py-2 text-sm font-bold">
                 Featured Projects
               </a>
-              <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-black py-1">
+              <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-black py-2 text-sm font-bold">
                 Contact Us
               </a>
+
+              <div className="pt-3 border-t border-gray-200 flex flex-col gap-2">
+                <a
+                  href="https://t.me/Masterdesign99"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-black text-white py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  <span>Telegram Channel</span>
+                </a>
+              </div>
             </nav>
           </div>
         )}
